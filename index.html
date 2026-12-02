@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Vuelve Bien — La noche no termina cuando la fiesta termina</title>
+<!-- Google Analytics: propiedad EXCLUSIVA de Vuelve Bien. Reemplazar G-XXXXXXXXXX cuando se cree la propiedad; no usar el ID de ninguna otra pagina. El codigo de medicion se pegara aqui al crear la propiedad. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8EC; --card:#FFFFFF; --ink:#17202B; --muted:#5B6572; --line:#EADFC8;
+  --teal:#0E7C6B; --teal2:#E6F4F1; --amber:#F5A623; --amber2:#FFF1D6; --coral:#E4572E; --coral2:#FDECE6;
+  --green:#1E9E62; --yellow:#E9A100; --red:#D64545; --nav:#17202B; --navink:#FFF8EC;
+  --radius:18px; --shadow:0 6px 24px rgba(23,32,43,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101820; --card:#1A2634; --ink:#F3EFE6; --muted:#A9B4C0; --line:#2C3A4A; --teal2:#14332E; --amber2:#3A2E12; --coral2:#3A211A; --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+button{font:inherit;cursor:pointer}
+a{color:var(--teal);font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 110px}
+/* Nav */
+.topnav{position:sticky;top:0;z-index:40;background:var(--nav);color:var(--navink);padding:10px 0 0;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.topnav .inner{max-width:1060px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:Archivo;font-size:22px;letter-spacing:-.02em}
+.brand span{font-size:12.5px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:var(--navink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px;min-height:44px}
+.tab.active{background:var(--amber);border-color:var(--amber);color:#17202B}
+section.page{display:none;padding-top:22px}
+section.page.active{display:block}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font-size:clamp(34px,8vw,58px);letter-spacing:-.03em;margin:8px 0 10px}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.lede{font-size:17.5px;color:var(--muted);max-width:640px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat b{font-family:Archivo;font-size:30px;display:block;line-height:1;color:var(--teal)}
+.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:6px}
+.stat small{font-size:11.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:14px 0}
+.card h2{font-size:24px;letter-spacing:-.02em;margin-bottom:8px}
+.card h3{font-size:18px;margin:14px 0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.toolbtn{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);color:var(--ink);width:100%}
+.toolbtn b{font-family:Archivo;font-size:19px}
+.toolbtn span{color:var(--muted);font-size:14px}
+.toolbtn .tag{align-self:flex-start;background:var(--teal2);color:var(--teal);font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-weight:800;font-size:16px;text-decoration:none;min-height:48px}
+.btn.amber{background:var(--amber);color:#17202B}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wa{background:#1FA855}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.chip.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;margin:8px 0;color:var(--ink)}
+.opt.sel{border-color:var(--teal);background:var(--teal2)}
+input[type=number],input[type=text],select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:44px}
+label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.bigresult{font-family:Archivo;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.02em}
+.resultbox{border-radius:var(--radius);padding:20px;margin-top:16px}
+.resultbox.verde{background:#E4F5EC;border:1.5px solid var(--green)}
+.resultbox.amarillo{background:#FFF3D1;border:1.5px solid var(--yellow)}
+.resultbox.rojo{background:#FDE3E3;border:1.5px solid var(--red)}
+@media (prefers-color-scheme: dark){.resultbox{color:#17202B}}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.mini{font-size:13px;color:var(--muted)}
+.alarm{background:#FDE3E3;border:2px solid var(--red);border-radius:var(--radius);padding:18px;color:#5A1414}
+@media (prefers-color-scheme: dark){.alarm{color:#FFD9D9;background:#3A1D1D}}
+.alarm h3{color:var(--red)}
+.helpfab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--red);color:#fff;border:none;border-radius:999px;padding:15px 22px;font-weight:900;font-size:16px;box-shadow:0 10px 28px rgba(214,69,69,.45);min-height:52px}
+.checkitem{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin:8px 0;width:100%;text-align:left;color:var(--ink)}
+.checkitem .box{flex:0 0 28px;width:28px;height:28px;border-radius:8px;border:2px solid var(--teal);display:grid;place-items:center;font-weight:900;color:#fff;margin-top:1px}
+.checkitem.done .box{background:var(--teal)}
+.checkitem.done .txt{text-decoration:line-through;opacity:.65}
+.phase{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--amber2);color:#8A5B00}
+@media (prefers-color-scheme: dark){.phase{color:var(--amber)}}
+.counterrow{display:flex;gap:12px;flex-wrap:wrap}
+.counter{flex:1;min-width:140px;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
+.counter b{font-family:Archivo;font-size:38px;display:block}
+.counter .btnrow{justify-content:center}
+.mini-btn{width:52px;height:52px;border-radius:50%;border:none;background:var(--teal);color:#fff;font-size:24px;font-weight:900}
+.mini-btn.minus{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:130px;margin-top:12px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:70px;background:var(--teal);border-radius:8px 8px 0 0}
+.bar.amber i{background:var(--amber)}
+.bar span{font-size:12px;color:var(--muted);text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--amber2);border:1.5px solid var(--amber);color:#7A5200;border-radius:999px;padding:9px 16px;font-weight:800}
+@media (prefers-color-scheme: dark){.badge{color:var(--amber)}}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}
+.day{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted)}
+.day.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+.day.today{border-color:var(--amber);border-width:2.5px;color:var(--ink)}
+.myth .verdict{font-weight:800;margin-top:10px;display:none}
+.bodywrap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+@media(max-width:560px){.bodywrap{grid-template-columns:120px 1fr}}
+.bodypart{display:block;width:100%;margin:6px 0;text-align:left}
+details{border:1.5px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0;background:var(--card)}
+summary{font-weight:800;cursor:pointer;padding:10px 0}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);font-size:13.5px}
+.eq{font-family:Archivo;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--nav);color:var(--navink);padding:12px 18px;border-radius:12px;font-weight:700;z-index:70;display:none;max-width:92vw;text-align:center}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="topnav"><div class="inner">
+  <div class="brand"><b>Vuelve Bien</b><span>La noche no termina cuando la fiesta termina</span></div>
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+    <button class="tab active" data-go="inicio">Inicio</button>
+    <button class="tab" data-go="plan">Mi plan de la noche</button>
+    <button class="tab" data-go="audit">Test AUDIT-C</button>
+    <button class="tab" data-go="tragos">Calculadora de tragos</button>
+    <button class="tab" data-go="costo">¿Cuánto te cuesta?</button>
+    <button class="tab" data-go="mitos">Mitos</button>
+    <button class="tab" data-go="reto">Reto</button>
+    <button class="tab" data-go="cuerpo">Tu cuerpo</button>
+    <button class="tab" data-go="historias">Historias</button>
+    <button class="tab" data-go="tipo">¿Qué bebedor eres?</button>
+    <button class="tab" data-go="sober">Sober curious</button>
+    <button class="tab" data-go="teoria">La teoría</button>
+    <button class="tab" data-go="ayuda">Ayuda y fuentes</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ============ INICIO ============ -->
+<section class="page active hero" id="p-inicio">
+  <p class="kicker">Para jóvenes de 18 a 24 años · Sin registro · Todo se calcula en tu celular</p>
+  <h1>Sal, disfruta…<br>y <em>vuelve bien</em>.</h1>
+  <p class="lede">El riesgo de una noche no está solo en tomar: está en salir sin plan. Aquí armas tu regreso en 3 minutos, calculas lo que de verdad traes encima y cierras la noche con un “llegué bien”.</p>
+  <div class="btnrow">
+    <button class="btn amber" data-go="plan">Armar mi plan de la noche</button>
+    <button class="btn" data-go="audit">Hacer el test de 3 preguntas</button>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><b>13.2 años</b><span>edad promedio de inicio del consumo de alcohol entre quienes ya lo probaron de 12 a 17 años.</span><small>Fuente: ENCODAT 2025 (INSP)</small></div>
+    <div class="stat"><b>33.9%</b><span>de las personas de 12 a 17 años había consumido alcohol alguna vez en la vida.</span><small>Fuente: ENCODAT 2025 (INSP)</small></div>
+    <div class="stat"><b>40.4%</b><span>de los adultos reportó consumo excesivo de alcohol en los últimos 12 meses.</span><small>Fuente: ENSANUT Continua 2022 (INSP)</small></div>
+    <div class="stat"><b>1.16 millones</b><span>de muertes al año en el mundo por traumatismos de tránsito: es la principal causa de muerte entre los 5 y los 29 años.</span><small>Fuente: OMS</small></div>
+  </div>
+  <div class="card">
+    <h2>La noche tiene 3 momentos</h2>
+    <div class="grid2">
+      <div><span class="phase">Antes</span><h3>Decide cómo regresas antes de salir</h3><p>Come algo, fija tu límite (tragos, dinero, hora) y avisa a una persona de confianza. El regreso no se improvisa a las 2 a.m.</p></div>
+      <div><span class="phase">Durante</span><h3>Agua entre tragos y grupo junto</h3><p>Intercala agua, no te separes del grupo y jamás te subas con alguien que también tomó: conductor designado o transporte seguro.</p></div>
+      <div><span class="phase">Después</span><h3>Avisa que llegaste y recupérate</h3><p>Hidrátate, come y descansa. Si sigues con sueño o con efectos del alcohol, no manejes ni en la mañana.</p></div>
+    </div>
+  </div>
+  <h2 style="font-size:24px;margin:22px 0 4px">Herramientas rápidas</h2>
+  <p class="mini">Cada una te toma menos de 3 minutos y te devuelve algo sobre ti.</p>
+  <div class="grid2">
+    <button class="toolbtn" data-go="tragos"><span class="tag">Sorpresa garantizada</span><b>Calculadora de tragos</b><span>Ese cóctel que “es uno” puede ser 2.6 copas estándar. Descúbrelo en vivo.</span></button>
+    <button class="toolbtn" data-go="costo"><span class="tag">Dinero real</span><b>¿Cuánto te cuesta la peda?</b><span>Tu gasto por semana, mes y año… en tacos, meses de Spotify y boletos de concierto.</span></button>
+    <button class="toolbtn" data-go="mitos"><span class="tag">Verdadero o falso</span><b>Cazador de mitos</b><span>¿El café te baja la peda? ¿La cruda se cura con otra chela? Pon a prueba lo que “todos saben”.</span></button>
+    <button class="toolbtn" data-go="reto"><span class="tag">7 o 30 días</span><b>Reto con racha</b><span>Días sin alcohol, insignias y registro de sueño, energía y ahorro. Empieza el día que quieras.</span></button>
+    <button class="toolbtn" data-go="tipo"><span class="tag">Para compartir</span><b>¿Qué tipo de bebedor eres?</b><span>5 preguntas, un resultado: El Social, El de Tranquis, El Fiestero o El Sober Curious.</span></button>
+    <button class="toolbtn" data-go="cuerpo"><span class="tag">Toca y descubre</span><b>Mapa corporal</b><span>Cerebro, hígado, corazón, estómago, sueño y ánimo: qué hace el alcohol en cada uno, en 2 líneas.</span></button>
+  </div>
+  <div class="alarm" style="margin-top:20px">
+    <h3>Señales de alarma — apréndetelas tal cual</h3>
+    <p style="margin:6px 0 0">Si alguien <b>no despierta, vomita sin reaccionar, respira muy lento o tiene la piel fría o azulada</b>, no lo dejes solo y <b>llama al 911</b>. No esperes a que “se le pase”.</p>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="page" id="p-plan">
+  <p class="kicker">Autoeficacia paso a paso · Bandura</p>
+  <h1 style="font-size:34px;margin:6px 0">Mi plan de la noche</h1>
+  <p class="lede">No tienes que hacerlo perfecto: empieza por el nivel 1 y sube cuando quieras. Toca cada punto para marcarlo; todo se guarda <b>solo en tu celular</b>.</p>
+  <div class="card">
+    <h2>Elige tu nivel de hoy</h2>
+    <div class="pillrow" id="planLevels">
+      <button class="chip sel" data-level="1">Nivel 1 · Solo el regreso</button>
+      <button class="chip" data-level="2">Nivel 2 · Regreso + cuidados</button>
+      <button class="chip" data-level="3">Nivel 3 · Plan completo</button>
+    </div>
+    <div class="progress"><i id="planBar"></i></div>
+    <p class="mini" id="planMsg">Nivel 1: con acordar cómo regresas ya hiciste lo más importante de la noche.</p>
+    <div id="planList"></div>
+  </div>
+  <div class="card">
+    <h2>Registro de un toque — durante la noche</h2>
+    <p>Sin escribir nada: un toque por cada trago y cada vaso de agua. Así mañana ves tu noche tal como fue.</p>
+    <div class="counterrow">
+      <div class="counter"><span class="mini">Tragos</span><b id="cntDrinks">0</b><div class="btnrow"><button class="mini-btn minus" id="drinkMinus" aria-label="Quitar trago">−</button><button class="mini-btn" id="drinkPlus" aria-label="Sumar trago">+</button></div></div>
+      <div class="counter"><span class="mini">Vasos de agua</span><b id="cntWater">0</b><div class="btnrow"><button class="mini-btn minus" id="waterMinus" aria-label="Quitar agua">−</button><button class="mini-btn" id="waterPlus" aria-label="Sumar agua">+</button></div></div>
+    </div>
+    <label class="flabel" for="leaveTime">Hora en que saliste de la fiesta</label>
+    <input type="text" id="leaveTime" placeholder="Ej. 1:40 a.m." inputmode="text">
+    <div class="btnrow"><button class="btn ghost" id="saveLog">Guardar registro en mi celular</button></div>
+    <p class="mini" id="logMsg"></p>
+  </div>
+  <div class="card">
+    <h2>Cierre — al día siguiente</h2>
+    <p>Marca que llegaste bien, revisa tu gráfica y, si completaste tu plan, llévate tu insignia.</p>
+    <div class="btnrow"><button class="btn amber" id="closeNight">Ya llegué bien · Cerrar mi noche</button></div>
+    <div id="closeResult"></div>
+  </div>
+</section>
+
+<!-- ============ AUDIT-C ============ -->
+<section class="page" id="p-audit">
+  <p class="kicker">Test AUDIT-C · OMS · Anónimo, sin registro</p>
+  <h1 style="font-size:34px;margin:6px 0">¿Cómo andas con el alcohol?</h1>
+  <p class="lede">3 preguntas, menos de 60 segundos. Nadie ve tus respuestas: se calculan en tu celular y no se guardan.</p>
+  <div class="card" id="auditCard">
+    <p class="mini" id="auditStep">Pregunta 1 de 3</p>
+    <div class="progress"><i id="auditBar" style="width:33%"></i></div>
+    <h2 id="auditQ"></h2>
+    <div id="auditOpts"></div>
+  </div>
+  <div id="auditResult"></div>
+  <p class="mini">Equivalencias usadas en las preguntas (CONADIC): 1 copa = una lata de cerveza (355 ml), un caballito de tequila o mezcal, una copa de vino o un preparado con ron, whisky o brandy. Este test orienta, no diagnostica.</p>
+</section>
+
+<!-- ============ TRAGOS ============ -->
+<section class="page" id="p-tragos">
+  <p class="kicker">Calculadora en vivo</p>
+  <h1 style="font-size:34px;margin:6px 0">¿Cuántas copas trae lo que tomas?</h1>
+  <p class="lede">Elige tu bebida y mueve la cantidad: el resultado se actualiza al instante. La sorpresa clásica: un solo cóctel puede esconder más de 2 copas estándar.</p>
+  <div class="card">
+    <label class="flabel" for="drinkSel">Bebida</label>
+    <select id="drinkSel"></select>
+    <label class="flabel" for="drinkQty">¿Cuántas te tomas? <b id="qtyVal">1</b></label>
+    <input type="range" id="drinkQty" min="1" max="10" value="1">
+    <label class="flabel" for="drinkPrice">Precio de cada una (MXN, opcional)</label>
+    <input type="number" id="drinkPrice" min="0" value="60">
+    <div class="resultbox amarillo">
+      <p style="margin:0" class="mini">Eso equivale a</p>
+      <p class="bigresult"><span id="stdOut">1.0</span> copas estándar</p>
+      <p style="margin:6px 0 0"><b id="kcalOut">150</b> kcal · <b id="moneyOut">$60</b> · <b id="gramsOut">14 g</b> de alcohol puro</p>
+      <p id="surpriseOut" style="margin:8px 0 0;font-weight:700"></p>
+    </div>
+    <p class="mini">Cálculo: gramos de alcohol = ml × % de alcohol × 0.789. Una copa estándar ≈ 12 g de alcohol puro. Las calorías son aproximadas según la bebida y su tamaño típico. Equivalencias de referencia tipo CONADIC/NIAAA; las cifras oficiales para México deben confirmarse con NOM/SSA y ENCODAT antes de usarse como norma.</p>
+    <div class="btnrow"><button class="btn wa" id="shareDrink">Compartir por WhatsApp</button></div>
+  </div>
+</section>
+
+<!-- ============ COSTO ============ -->
+<section class="page" id="p-costo">
+  <p class="kicker">Dinero, calorías y tacos</p>
+  <h1 style="font-size:34px;margin:6px 0">¿Cuánto te cuesta la peda?</h1>
+  <p class="lede">Mueve los controles y mira el año completo. A veces el golpe no es la cruda: es la cartera.</p>
+  <div class="card">
+    <label class="flabel" for="cupsWeek">Copas por semana: <b id="cupsWeekVal">6</b></label>
+    <input type="range" id="cupsWeek" min="0" max="30" value="6">
+    <label class="flabel" for="cupPrice">Precio promedio por copa (MXN): <b id="cupPriceVal">$70</b></label>
+    <input type="range" id="cupPrice" min="20" max="300" step="5" value="70">
+    <div class="statgrid">
+      <div class="stat"><b id="costWeek">$420</b><span>por semana</span></div>
+      <div class="stat"><b id="costMonth">$1,820</b><span>por mes</span></div>
+      <div class="stat"><b id="costYear">$21,840</b><span>por año</span></div>
+      <div class="stat"><b id="costKcal">46,800</b><span>kcal al año (aprox. 150 kcal por copa)</span></div>
+    </div>
+    <h3>Eso mismo, en cosas que sí quieres:</h3>
+    <p class="eq" id="eqOut"></p>
+    <p class="mini">Equivalencias con precios de referencia editables por ti: taco ≈ $25, mes de Spotify ≈ $129, boleto de concierto ≈ $1,200. Si en tu ciudad cuestan distinto, el orden de magnitud es lo que importa.</p>
+    <div class="btnrow"><button class="btn wa" id="shareCost">Compartir por WhatsApp</button><button class="btn ghost" data-go="reto">Convertirlo en reto de ahorro</button></div>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="page" id="p-mitos">
+  <p class="kicker">Verdadero o falso · Feedback inmediato</p>
+  <h1 style="font-size:34px;margin:6px 0">Cazador de mitos</h1>
+  <p class="lede">10 frases que se repiten en cada fiesta. Toca Verdadero o Falso y descubre la neta en una línea. Llevas <b id="mythScore">0</b> aciertos.</p>
+  <div id="mythList"></div>
+</section>
+
+<!-- ============ RETO ============ -->
+<section class="page" id="p-reto">
+  <p class="kicker">Empieza el día que quieras</p>
+  <h1 style="font-size:34px;margin:6px 0">Reto sin alcohol: 7 o 30 días</h1>
+  <p class="lede">Sin sermones: un experimento contigo mismo. Duerme mejor, ahorra y mira qué pasa con tu energía. Tu racha se guarda solo en tu celular.</p>
+  <div class="alarm"><h3>Antes de empezar, algo honesto</h3><p style="margin:4px 0 0">Si tomas mucho y muy seguido, dejar de golpe puede ser peligroso. En ese caso, mejor pide apoyo primero en la <b>Línea de la Vida 800 911 2000</b> (gratis, 24 h) o con CIJ. Este reto es para experimentar, no un tratamiento.</p></div>
+  <div class="card">
+    <div class="pillrow">
+      <button class="chip sel" id="reto7">Reto de 7 días</button>
+      <button class="chip" id="reto30">Reto de 30 días</button>
+      <button class="btn amber" id="retoStart">Empezar hoy</button>
+    </div>
+    <p class="mini" id="retoMsg">Aún no empiezas. Elige la duración y toca “Empezar hoy”.</p>
+    <div class="streak" id="streakGrid"></div>
+    <div class="btnrow"><button class="btn" id="retoCheck">Marcar hoy como día sin alcohol</button></div>
+    <div id="badgeRow" style="margin-top:12px"></div>
+    <h3>Registro rápido de hoy</h3>
+    <label class="flabel" for="sleepIn">¿Cómo dormiste? (1 = pésimo, 5 = increíble)</label>
+    <input type="range" id="sleepIn" min="1" max="5" value="3"><p class="mini">Valor: <b id="sleepVal">3</b></p>
+    <label class="flabel" for="energyIn">Energía hoy (1 a 5)</label>
+    <input type="range" id="energyIn" min="1" max="5" value="3"><p class="mini">Valor: <b id="energyVal">3</b></p>
+    <label class="flabel" for="savedIn">Dinero que NO gastaste hoy en alcohol (MXN)</label>
+    <input type="number" id="savedIn" min="0" value="0">
+    <div class="btnrow"><button class="btn ghost" id="saveDay">Guardar registro de hoy</button><button class="btn coral" id="certBtn">Descargar mi certificado</button></div>
+    <p class="mini" id="retoLog"></p>
+  </div>
+</section>
+
+<!-- ============ CUERPO ============ -->
+<section class="page" id="p-cuerpo">
+  <p class="kicker">Toca una parte</p>
+  <h1 style="font-size:34px;margin:6px 0">Tu cuerpo en la peda (y en la cruda)</h1>
+  <p class="lede">Sin clases de anatomía: lo que pasa en cada parte, en 2 líneas y en tu idioma.</p>
+  <div class="card">
+    <div class="bodywrap">
+      <svg viewBox="0 0 120 260" width="100%" role="img" aria-label="Silueta corporal">
+        <circle cx="60" cy="26" r="20" fill="var(--amber)"/>
+        <rect x="38" y="50" width="44" height="80" rx="18" fill="var(--teal)" opacity=".85"/>
+        <rect x="14" y="56" width="14" height="70" rx="7" fill="var(--teal)" opacity=".6"/>
+        <rect x="92" y="56" width="14" height="70" rx="7" fill="var(--teal)" opacity=".6"/>
+        <rect x="40" y="132" width="16" height="95" rx="8" fill="var(--nav)" opacity=".75"/>
+        <rect x="64" y="132" width="16" height="95" rx="8" fill="var(--nav)" opacity=".75"/>
+      </svg>
+      <div>
+        <button class="btn ghost bodypart" data-body="cerebro">🧠 Cerebro y decisiones</button>
+        <button class="btn ghost bodypart" data-body="higado">🫘 Hígado</button>
+        <button class="btn ghost bodypart" data-body="corazon">❤️ Corazón</button>
+        <button class="btn ghost bodypart" data-body="estomago">🤢 Estómago</button>
+        <button class="btn ghost bodypart" data-body="sueno">😴 Sueño</button>
+        <button class="btn ghost bodypart" data-body="animo">🎭 Ánimo</button>
+        <div class="resultbox amarillo" id="bodyOut"><b>Elige una parte.</b><p style="margin:4px 0 0">Aquí aparece la explicación corta.</p></div>
+      </div>
+    </div>
+    <p class="mini">Contenido general de salud con base en OMS y NIAAA; no sustituye orientación médica.</p>
+  </div>
+</section>
+
+<!-- ============ HISTORIAS ============ -->
+<section class="page" id="p-historias">
+  <p class="kicker">Aprendizaje observacional · Jóvenes como tú</p>
+  <h1 style="font-size:34px;margin:6px 0">Historias de una noche cualquiera</h1>
+  <p class="lede">Tres historias cortas, anonimizadas, de situaciones que pasan cada fin de semana. Léelas y luego juega: ¿qué mueve la noche a “mejor” y qué a “peor”?</p>
+  <div class="card"><span class="phase">La fiesta</span><h3>“Nomás íbamos por unas”</h3><p>Fer, 19 años, llegó a una fiesta sin comer y sin acordar el regreso porque “ahí vemos”. A las 2 a.m. nadie quería irse, su celular murió y terminó esperando un taxi carísimo en una calle que no conocía. Al día siguiente faltó a su clase de 7 a.m. Su conclusión: “El problema no fue la fiesta, fue no planear nada”.</p></div>
+  <div class="card"><span class="phase">El precopeo</span><h3>El precopeo que ya era la peda</h3><p>En el depa de un amigo, el “pre” se convirtió en 4 tragos antes de salir. Cuando llegaron al antro ya iban tomados, gastaron el doble y uno del grupo se sintió mal en la fila. Lo que funcionó: una amiga intercaló agua para todos y pidió el transporte antes de que cerrara el lugar.</p></div>
+  <div class="card"><span class="phase">El regreso</span><h3>“Yo manejo, yo aguanto”</h3><p>Diego, 21 años, juró que aguantaba y manejó después de tomar. No pasó un accidente, pero lo detuvo un operativo, perdió la licencia y el susto le duró meses: “Pude haber pedido un viaje por app por lo que costaban dos tragos”. Desde entonces su grupo acuerda conductor designado antes de salir.</p></div>
+  <div class="card">
+    <h2>¿Qué harías tú? Toca: ¿esto lleva la noche a mejor o a peor?</h2>
+    <div id="dragGame"></div>
+    <p class="mini" id="dragScore"></p>
+  </div>
+</section>
+
+<!-- ============ TIPO ============ -->
+<section class="page" id="p-tipo">
+  <p class="kicker">Quiz ligero · 5 preguntas · Para compartir</p>
+  <h1 style="font-size:34px;margin:6px 0">¿Qué tipo de bebedor eres?</h1>
+  <p class="lede">Sin juicios: es un espejo con humor. Al final, compártelo y compara con tu grupo.</p>
+  <div class="card" id="tipoCard"><div id="tipoBody"></div></div>
+  <div id="tipoResult"></div>
+</section>
+
+<!-- ============ SOBER ============ -->
+<section class="page" id="p-sober">
+  <p class="kicker">Sober curious · Consumo consciente</p>
+  <h1 style="font-size:34px;margin:6px 0">La fiesta también se disfruta sin tomar</h1>
+  <p class="lede">No es prohibición: es curiosidad. Dormir bien, cero cruda, rendir en clases y en el gym, y guardar ese dinero. Tú decides cuándo sí y cuándo no.</p>
+  <div class="grid2">
+    <div class="card"><h3>Paloma sin alcohol</h3><p>Toronja natural o refresco de toronja, limón, sal, chile en polvo, agua mineral y mucho hielo en vaso escarchado. Sabe a fiesta, cuesta como agua fresca.</p></div>
+    <div class="card"><h3>Agua fresca “de fiesta”</h3><p>Jamaica con menta, pepino con limón o sandía con chía, servida en copa bonita con hielo. El truco: que se vea tan bien como cualquier cóctel.</p></div>
+    <div class="card"><h3>Chela 0.0</h3><p>Las cervezas 0.0 te dan el ritual (destapar, brindar, traer algo en la mano) sin el alcohol. Nadie nota la diferencia… y nadie tiene por qué notarla.</p></div>
+    <div class="card"><h3>Mojito sin ron</h3><p>Menta machacada, limón, azúcar, agua mineral y hielo frappé. Mismo frescor, cero cruda.</p></div>
+  </div>
+  <div class="card"><h2>Frases para decir que no, sin incomodidad</h2>
+    <ul>
+      <li>“Hoy ando de conductor designado, yo los llevo.”</li>
+      <li>“Mañana tengo examen / entreno temprano, hoy tranqui.”</li>
+      <li>“Ya traigo mi chela 0.0, estoy bien así.”</li>
+      <li>“Ahorita no, igual brindo con mi agua.”</li>
+      <li>“Estoy en reto de 7 días, échenme porras.”</li>
+    </ul>
+    <h3>Plan para sobrevivir a la fiesta sin tomar</h3>
+    <p>1) Llega con tu bebida en la mano. 2) Come antes y durante. 3) Ten tu transporte acordado igual que si tomaras. 4) Si la presión sube, cambia de espacio: ayuda con la música, sal por aire, acompaña a alguien por agua. 5) Vete a tu hora: irte bien también es parte del plan.</p>
+  </div>
+</section>
+
+<!-- ============ TEORÍA ============ -->
+<section class="page" id="p-teoria">
+  <p class="kicker">Fundamento del proyecto</p>
+  <h1 style="font-size:34px;margin:6px 0">Teoría Social Cognitiva de Bandura</h1>
+  <p class="lede">Vuelve Bien no es solo una página bonita: cada función responde a una dimensión de la teoría. Persona, conducta y entorno se influyen mutuamente.</p>
+  <div class="grid2">
+    <div class="card"><h3>1. Autoeficacia</h3><p>Creer que sí puedes cuidarte. En la página: “Mi plan de la noche” por niveles, para que empezar sea fácil y lograrlo suba tu confianza.</p></div>
+    <div class="card"><h3>2. Aprendizaje observacional</h3><p>Aprendes viendo a otros como tú. En la página: las historias de jóvenes que planean su regreso y cuidan a su grupo.</p></div>
+    <div class="card"><h3>3. Expectativas de resultado</h3><p>Lo que esperas que pase guía lo que haces. En la página: las calculadoras muestran dinero, calorías y copas reales antes de la noche.</p></div>
+    <div class="card"><h3>4. Autorregulación</h3><p>Ponerte metas y vigilarte. En la página: el registro de un toque (tragos, agua, hora de salida) y el cierre con gráfica al día siguiente.</p></div>
+    <div class="card"><h3>5. Refuerzo</h3><p>Lo que se reconoce, se repite. En la página: la insignia “Volví bien”, las insignias del reto y el reconocimiento del grupo.</p></div>
+    <div class="card"><h3>6. Entorno</h3><p>El entorno puede ayudarte o empujarte. En la página: acuerdo de conductor designado o transporte seguro y ubicación compartida con una persona de confianza.</p></div>
+  </div>
+  <div class="card">
+    <h2>Cuestionario anónimo “Vuelve Bien”</h2>
+    <p>12 preguntas (2 por dimensión, escala de 1 a 5), sin nombre ni datos que te identifiquen. Sirve para medir si la página aumenta la confianza para el autocuidado antes y después de usarla.</p>
+    <div class="btnrow"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSctsuCk0PU3b-66rA8DCTi8PBYtr195g8kDXc3yfxb9IXK0Xg/viewform" target="_blank" rel="noopener">Responder el cuestionario (Google Forms)</a></div>
+    <h3>Metas del piloto (4 semanas)</h3>
+    <ul>
+      <li>Aumentar <b>20%</b> la confianza de los participantes para el autocuidado.</li>
+      <li>Que el <b>70%</b> complete “Mi plan de la noche” en al menos <b>dos salidas</b>.</li>
+    </ul>
+  </div>
+  <div class="card"><h2>Más datos, con su fuente</h2>
+    <table>
+      <tr><th>Dato</th><th>Fuente</th></tr>
+      <tr><td>20.6% de adolescentes con consumo actual; 13.9% consumo excesivo en 12 meses y 5.2% en 30 días.</td><td>ENSANUT Continua 2022 (INSP)</td></tr>
+      <tr><td>2.6 millones de defunciones atribuibles al alcohol en 2019 (4.7% de todas las muertes); cerca de 724,000 fueron por traumatismos.</td><td>OMS / OPS, 2024</td></tr>
+      <tr><td>Los traumatismos por accidentes de tránsito son la principal causa de muerte en personas de 5 a 29 años.</td><td>OMS</td></tr>
+    </table>
+    <p class="mini">Pendiente marcado por el equipo: confirmar las equivalencias oficiales de copa estándar y los límites de consumo para México con NOM/SSA y la ENCODAT más reciente antes de presentarlos como norma. En esta página no se inventan cifras.</p>
+  </div>
+</section>
+
+<!-- ============ AYUDA ============ -->
+<section class="page" id="p-ayuda">
+  <p class="kicker">Ayuda real, en un toque</p>
+  <h1 style="font-size:34px;margin:6px 0">Ayuda y fuentes</h1>
+  <div class="alarm"><h3>Emergencia ahora</h3><p>Si alguien no despierta, vomita sin reaccionar, respira muy lento o tiene la piel fría o azulada: no lo dejes solo y llama al <b>911</b>.</p>
+  <div class="btnrow"><a class="btn coral" href="tel:911">Llamar al 911</a></div></div>
+  <div class="card"><h2>Líneas que sí contestan</h2>
+    <p><b>Línea de la Vida — CONASAMA:</b> 800 911 2000. Gratuita, 24 horas, todo el año. Orientación y canalización.</p>
+    <div class="btnrow"><a class="btn" href="tel:8009112000">Llamar a Línea de la Vida</a></div>
+    <p style="margin-top:16px"><b>CIJ Contigo — Centros de Integración Juvenil:</b> WhatsApp 55 4555 1212 · Teléfono 55 5212 1212.</p>
+    <div class="btnrow"><a class="btn wa" href="https://wa.me/525545551212" target="_blank" rel="noopener">WhatsApp CIJ Contigo</a><a class="btn ghost" href="tel:5552121212">Llamar a CIJ</a></div>
+    <p class="mini" style="margin-top:12px">Advertencia honesta: si hay consumo fuerte y frecuente, dejar el alcohol de golpe puede ser peligroso. Pide apoyo profesional primero; no tienes que hacerlo solo ni de un día para otro.</p>
+  </div>
+  <div class="card"><h2>Privacidad, en corto</h2>
+    <p><b>Todo se calcula en tu celular, no guardamos nada.</b> No pedimos nombre, correo ni cuenta. Las respuestas de los tests no salen de tu teléfono. Solo el plan de la noche y el reto se guardan localmente en tu propio dispositivo para que puedas ver tu racha; puedes borrarlos reiniciando el reto o cerrando la noche. El conteo de visitas (Google Analytics) será exclusivo de esta página, con su propia propiedad, y no se mezcla con el de ninguna otra. Marcador de la propiedad por crear: <b>G-XXXXXXXXXX</b> (se reemplaza cuando se cree la propiedad exclusiva de Vuelve Bien; no se usa el ID de ninguna otra página).</p>
+  </div>
+  <div class="card"><h2>Fuentes</h2>
+    <ul>
+      <li>OMS / OPS — Alcohol y traumatismos causados por el tránsito. <a href="https://www.paho.org/es/temas/alcohol" target="_blank" rel="noopener">paho.org/es/temas/alcohol</a></li>
+      <li>NIAAA — Rethinking Drinking (calculadoras de cóctel, calorías y gasto). <a href="https://rethinkingdrinking.niaaa.nih.gov/tools/calculators" target="_blank" rel="noopener">rethinkingdrinking.niaaa.nih.gov</a></li>
+      <li>CDC — Alcohol Use and Your Health. <a href="https://www.cdc.gov/alcohol/about-alcohol-use/" target="_blank" rel="noopener">cdc.gov/alcohol</a></li>
+      <li>CONADIC — Prueba breve de alcohol (AUDIT-C) y equivalencias mexicanas.</li>
+      <li>INSP — ENCODAT 2025 y ENSANUT Continua 2022.</li>
+      <li>Bandura, A. (2001). Social cognitive theory: An agentic perspective. <i>Annual Review of Psychology, 52</i>, 1–26.</li>
+    </ul>
+    <p class="mini">Referencias de diseño e inspiración (sin copiar marca ni contenido): Drinkaware, Alcohol Change UK / Dry January, Rethinking Drinking (NIAAA), NIAAA College Drinking Prevention, eCHECKUP TO GO, DrinkIQ México y CIJ.</p>
+  </div>
+  <div class="card"><h2>Créditos</h2>
+    <p><b>Vuelve Bien</b> es una intervención digital de salud de la <b>Universidad Autónoma de Aguascalientes (UAA)</b>, Licenciatura en Enfermería, materia Introducción a la Salud Pública. Diciembre de 2026.</p>
+    <p><b>Docente:</b> Diana Gabriela Camarillo Elizalde</p>
+    <table>
+      <tr><th>Integrante</th><th>Rol</th></tr>
+      <tr><td>Karen Natalia Urzua Loera</td><td>Coordinación</td></tr>
+      <tr><td>Daniel Medina Rodriguez</td><td>Evidencia y datos</td></tr>
+      <tr><td>Diana Paola Flores Tristán</td><td>Participación juvenil</td></tr>
+      <tr><td>Marco Enrique Vazquez Aranda</td><td>Contenido y prototipo</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><b>Vuelve Bien</b> · “La noche no termina cuando la fiesta termina” · UAA, Licenciatura en Enfermería, diciembre de 2026. Página educativa sin fines de lucro; no sustituye atención médica ni de urgencias. En emergencia, llama al 911.</p>
+</footer>
+</main>
+
+<button class="helpfab" id="helpFab">Necesito ayuda</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2600)}
+function go(id){$$('section.page').forEach(function(s){s.classList.remove('active')});var p=$('#p-'+id);if(p)p.classList.add('active');$$('.tab').forEach(function(t){t.classList.toggle('active',t.getAttribute('data-go')===id)});window.scrollTo({top:0,behavior:'smooth'});var tab=document.querySelector('.tab[data-go="'+id+'"]');if(tab)tab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(b.getAttribute('data-go'))});
+$('#helpFab').addEventListener('click',function(){go('ayuda')});
+function shareWA(text){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+function fmt(n){return '$'+Math.round(n).toLocaleString('es-MX')}
+function store(k,v){try{localStorage.setItem('vb_'+k,JSON.stringify(v))}catch(e){}}
+function read(k,d){try{var v=localStorage.getItem('vb_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+
+/* ---------- PLAN ---------- */
+var PLAN=[
+ {lvl:1,phase:'Antes',txt:'Acordar cómo regresas: conductor designado o transporte seguro, antes de salir.'},
+ {lvl:1,phase:'Antes',txt:'Compartir tu ubicación con una persona de confianza.'},
+ {lvl:1,phase:'Después',txt:'Avisar a esa persona cuando ya llegaste bien.'},
+ {lvl:2,phase:'Antes',txt:'Comer algo antes de salir (no llegar con el estómago vacío).'},
+ {lvl:2,phase:'Antes',txt:'Fijar tu límite: cuántos tragos, cuánto dinero y a qué hora te vas.'},
+ {lvl:2,phase:'Durante',txt:'Intercalar un vaso de agua entre cada trago.'},
+ {lvl:3,phase:'Durante',txt:'No separarte del grupo y cuidar a quien se sienta mal.'},
+ {lvl:3,phase:'Durante',txt:'No subirte con alguien que también tomó: pedir transporte seguro.'},
+ {lvl:3,phase:'Después',txt:'Hidratarte, comer y descansar al llegar.'},
+ {lvl:3,phase:'Después',txt:'Si sigues con sueño o efectos del alcohol, no manejar ni en la mañana.'},
+ {lvl:3,phase:'Después',txt:'Cerrar tu noche al día siguiente y revisar tu gráfica.'}
+];
+var planLevel=1, planDone=read('planDone',{});
+function renderPlan(){
+  var list=$('#planList');list.innerHTML='';
+  var visible=PLAN.map(function(it,i){return {it:it,i:i}}).filter(function(x){return x.it.lvl<=planLevel});
+  visible.forEach(function(x){
+    var b=document.createElement('button');b.className='checkitem'+(planDone[x.i]?' done':'');
+    b.innerHTML='<span class="box">'+(planDone[x.i]?'✓':'')+'</span><span class="txt"><span class="phase">'+x.it.phase+'</span><br>'+x.it.txt+'</span>';
+    b.addEventListener('click',function(){planDone[x.i]=!planDone[x.i];store('planDone',planDone);renderPlan()});
+    list.appendChild(b);
+  });
+  var done=visible.filter(function(x){return planDone[x.i]}).length;
+  $('#planBar').style.width=(visible.length?Math.round(done/visible.length*100):0)+'%';
+  $('#planMsg').textContent= done===visible.length&&visible.length? '¡Plan completo en nivel '+planLevel+'! Eso es volver bien. Mañana cierra tu noche y llévate tu insignia.' : 'Nivel '+planLevel+': llevas '+done+' de '+visible.length+' puntos.';
+}
+$$('#planLevels .chip').forEach(function(c){c.addEventListener('click',function(){$$('#planLevels .chip').forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');planLevel=+c.getAttribute('data-level');renderPlan()})});
+renderPlan();
+var log=read('nightLog',{drinks:0,water:0,leave:''});
+function renderLog(){$('#cntDrinks').textContent=log.drinks;$('#cntWater').textContent=log.water;if(log.leave)$('#leaveTime').value=log.leave}
+renderLog();
+$('#drinkPlus').addEventListener('click',function(){log.drinks++;renderLog()});
+$('#drinkMinus').addEventListener('click',function(){log.drinks=Math.max(0,log.drinks-1);renderLog()});
+$('#waterPlus').addEventListener('click',function(){log.water++;renderLog()});
+$('#waterMinus').addEventListener('click',function(){log.water=Math.max(0,log.water-1);renderLog()});
+$('#saveLog').addEventListener('click',function(){log.leave=$('#leaveTime').value;store('nightLog',log);$('#logMsg').textContent='Guardado solo en tu celular. Nadie más lo ve.';toast('Registro guardado en tu celular')});
+$('#closeNight').addEventListener('click',function(){
+  var visible=PLAN.filter(function(it){return it.lvl<=planLevel});var doneN=visible.filter(function(it,i){return planDone[PLAN.indexOf(it)]}).length;
+  var pct=visible.length?Math.round(doneN/visible.length*100):0;
+  var max=Math.max(log.drinks,log.water,1);
+  var html='<div class="bars"><div class="bar"><i style="height:'+Math.max(8,pct)+'%"></i><span>Plan cumplido<br><b>'+pct+'%</b></span></div><div class="bar amber"><i style="height:'+Math.round(log.drinks/max*100)+'%"></i><span>Tragos<br><b>'+log.drinks+'</b></span></div><div class="bar"><i style="height:'+Math.round(log.water/max*100)+'%"></i><span>Vasos de agua<br><b>'+log.water+'</b></span></div></div>';
+  if(pct>=80){html+='<p style="margin-top:14px"><span class="badge">🏅 Insignia: Volví bien</span></p><p>Lo lograste: planeaste, te cuidaste y llegaste. Compártelo y reta a tu grupo a hacer lo mismo.</p><div class="btnrow"><button class="btn wa" onclick="shareWA(\'Volví bien 🏅 Completé mi plan de la noche en Vuelve Bien. El regreso también se planea.\')">Compartir mi insignia</button></div>'}
+  else{html+='<p style="margin-top:14px">Te faltó poco: completa al menos el 80% de tu plan para ganar la insignia “Volví bien”. La próxima salida es otra oportunidad.</p>'}
+  $('#closeResult').innerHTML=html;
+});
+
+/* ---------- AUDIT-C ---------- */
+var AQ=[
+ {q:'¿Con qué frecuencia tomas una bebida con alcohol?',o:['Nunca','Una vez al mes o menos','De 2 a 4 veces al mes','De 2 a 3 veces por semana','4 o más veces por semana']},
+ {q:'En un día típico en que tomas, ¿cuántas copas tomas?',o:['1 o 2','3 o 4','5 o 6','7 a 9','10 o más']},
+ {q:'¿Con qué frecuencia tomas 6 copas o más en una sola ocasión?',o:['Nunca','Menos de una vez al mes','Una vez al mes','Una vez por semana','A diario o casi a diario']}
+];
+var aStep=0,aScore=0;
+function renderAudit(){
+  if(aStep>=3)return;
+  $('#auditStep').textContent='Pregunta '+(aStep+1)+' de 3';
+  $('#auditBar').style.width=((aStep+1)/3*100)+'%';
+  $('#auditQ').textContent=AQ[aStep].q;
+  var box=$('#auditOpts');box.innerHTML='';
+  AQ[aStep].o.forEach(function(op,i){var b=document.createElement('button');b.className='opt';b.textContent=op;b.addEventListener('click',function(){aScore+=i;aStep++;if(aStep<3)renderAudit();else auditDone()});box.appendChild(b)});
+}
+function auditDone(){
+  $('#auditCard').style.display='none';
+  var lvl,cls,advice;
+  if(aScore<=3){lvl='Zona verde';cls='verde';advice='Tu consumo se ve de bajo riesgo. Consejo concreto: mantén tu plan de regreso y tus días sin alcohol entre semana; eso es lo que te mantiene aquí.'}
+  else if(aScore<=7){lvl='Zona amarilla';cls='amarillo';advice='Hay señales para bajarle un poco. Consejo concreto: en tu próxima salida fija un límite antes de salir (por ejemplo, 2 copas menos) e intercala agua entre cada trago.'}
+  else{lvl='Zona roja';cls='rojo';advice='Tu patrón de consumo trae riesgo alto para tu salud y tu seguridad. Consejo concreto: platícalo sin pena en la Línea de la Vida 800 911 2000 (gratis, 24 h) o con CIJ; pedir orientación es de valientes, no de “problemáticos”.'}
+  $('#auditResult').innerHTML='<div class="resultbox '+cls+'"><p class="mini" style="margin:0">Tu resultado · '+aScore+' de 12 puntos</p><p class="bigresult">'+lvl+'</p><p>'+advice+'</p><p class="mini">Interpretación general del AUDIT-C de la OMS: orienta, no diagnostica. Tus respuestas no se guardaron.</p><div class="btnrow"><button class="btn wa" id="shA">Compartir por WhatsApp</button><button class="btn ghost" id="reA">Repetir el test</button><button class="btn" data-go="plan">Armar mi plan</button></div></div>';
+  document.getElementById('shA').addEventListener('click',function(){shareWA('Hice el test de 3 preguntas de Vuelve Bien y quedé en '+lvl+' ('+aScore+'/12). Sin registro y en menos de un minuto. ¿Tú cómo andas?')});
+  document.getElementById('reA').addEventListener('click',function(){aStep=0;aScore=0;$('#auditResult').innerHTML='';$('#auditCard').style.display='block';renderAudit()});
+}
+renderAudit();
+
+/* ---------- TRAGOS ---------- */
+var DRINKS=[
+ {n:'Cerveza (lata 355 ml, 4.5%)',ml:355,abv:4.5,kcal:150},
+ {n:'Caguama (940 ml, 4.5%)',ml:940,abv:4.5,kcal:400},
+ {n:'Tequila — caballito (45 ml, 40%)',ml:45,abv:40,kcal:100},
+ {n:'Mezcal — caballito (45 ml, 45%)',ml:45,abv:45,kcal:110},
+ {n:'Pulque — tornillo (500 ml, 5%)',ml:500,abv:5,kcal:220},
+ {n:'Vino — copa (150 ml, 12%)',ml:150,abv:12,kcal:125},
+ {n:'Ron — trago (45 ml, 40%)',ml:45,abv:40,kcal:100},
+ {n:'Vodka — trago (45 ml, 40%)',ml:45,abv:40,kcal:100},
+ {n:'Whisky — trago (45 ml, 40%)',ml:45,abv:40,kcal:100},
+ {n:'Preparado / cooler (355 ml, 5%)',ml:355,abv:5,kcal:180},
+ {n:'Margarita (180 ml, ~22%)',ml:180,abv:22,kcal:280},
+ {n:'Mojito (250 ml, ~12%)',ml:250,abv:12,kcal:240},
+ {n:'Paloma (300 ml, ~10%)',ml:300,abv:10,kcal:250}
+];
+var sel=$('#drinkSel');DRINKS.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o)});sel.value=10;
+function calcDrink(){
+  var d=DRINKS[+sel.value],q=+$('#drinkQty').value,p=+$('#drinkPrice').value||0;
+  $('#qtyVal').textContent=q;
+  var grams=d.ml*(d.abv/100)*0.789*q, std=grams/12;
+  $('#stdOut').textContent=std.toFixed(1).replace('.',',');
+  $('#kcalOut').textContent=(d.kcal*q).toLocaleString('es-MX');
+  $('#moneyOut').textContent=fmt(p*q);
+  $('#gramsOut').textContent=Math.round(grams)+' g';
+  $('#surpriseOut').textContent= q===1 ? ('O sea: tu “un solo trago” en realidad son '+std.toFixed(1).replace('.',',')+' copas estándar.') : ('En total traes '+std.toFixed(1).replace('.',',')+' copas estándar encima.');
+}
+['change','input'].forEach(function(ev){sel.addEventListener(ev,calcDrink);$('#drinkQty').addEventListener(ev,calcDrink);$('#drinkPrice').addEventListener(ev,calcDrink)});
+calcDrink();
+$('#shareDrink').addEventListener('click',function(){shareWA('Descubrí en Vuelve Bien que '+DRINKS[+sel.value].n+' equivale a '+$('#stdOut').textContent+' copas estándar. 😳 ¿Y lo tuyo?')});
+
+/* ---------- COSTO ---------- */
+function calcCost(){
+  var c=+$('#cupsWeek').value,p=+$('#cupPrice').value;
+  $('#cupsWeekVal').textContent=c;$('#cupPriceVal').textContent=fmt(p);
+  var w=c*p,m=w*52/12,y=w*52,kcal=c*150*52;
+  $('#costWeek').textContent=fmt(w);$('#costMonth').textContent=fmt(m);$('#costYear').textContent=fmt(y);$('#costKcal').textContent=kcal.toLocaleString('es-MX');
+  var tacos=Math.floor(y/25),spot=Math.floor(y/129),conc=Math.floor(y/1200);
+  $('#eqOut').textContent='Al año: '+tacos.toLocaleString('es-MX')+' tacos 🌮 · '+spot+' meses de Spotify 🎧 · '+conc+' boletos de concierto 🎟️';
+  return y;
+}
+$('#cupsWeek').addEventListener('input',calcCost);$('#cupPrice').addEventListener('input',calcCost);calcCost();
+$('#shareCost').addEventListener('click',function(){shareWA('Calculé en Vuelve Bien cuánto me cuesta la peda al año: '+$('#costYear').textContent+'. '+$('#eqOut').textContent+' 😅')});
+
+/* ---------- MITOS ---------- */
+var MYTHS=[
+ {t:'El café te baja la peda.',f:false,e:'Falso. El café te despierta, pero el alcohol sigue en tu sangre: solo el tiempo lo elimina. Te sientes “menos pedo”, pero reaccionas igual de lento.'},
+ {t:'Mezclar cerveza, vino y destilados te emborracha más.',f:false,e:'Falso. Lo que cuenta es la cantidad total de alcohol, no la mezcla. Mezclar solo hace más fácil perder la cuenta.'},
+ {t:'Si comes mucho, aguantas más y no te pasa nada.',f:false,e:'Falso (con truco). Comer antes sí retrasa la absorción, pero no cambia cuánto alcohol trae tu sangre ni te hace seguro para manejar.'},
+ {t:'La cruda se cura con otra chela.',f:false,e:'Falso. Solo pospone los síntomas y alarga el daño; la cruda se alivia con agua, comida, descanso y tiempo.'},
+ {t:'El alcohol te ayuda a ligar.',f:false,e:'Falso. Baja la vergüenza, sí, pero también el juicio: decisiones que en sobrio no tomarías, mensajes que luego lamentas y riesgos reales.'},
+ {t:'Un trago antes de dormir te hace dormir mejor.',f:false,e:'Falso. Te duermes rápido, pero tu sueño es más ligero y fragmentado: despiertas cansado aunque “duermas” 8 horas.'},
+ {t:'El alcohol se suda en el gym al día siguiente.',f:false,e:'Falso. Casi todo el alcohol lo procesa el hígado, a su ritmo (aprox. una copa estándar por hora). El gym no acelera eso.'},
+ {t:'Si “aguantas mucho” es porque tu cuerpo ya se acostumbró y no te hace daño.',f:false,e:'Falso. Aguantar más suele ser tolerancia: necesitas más para sentir lo mismo, y el daño a hígado, corazón y cerebro sigue sumando.'},
+ {t:'Bañarte con agua fría o vomitar te baja el alcohol en sangre.',f:false,e:'Falso. Nada de eso saca el alcohol que ya está en tu sangre. Solo el tiempo lo baja.'},
+ {t:'Manejar despacio y “con cuidado” compensa haber tomado.',f:false,e:'Falso. El alcohol afecta reflejos, visión y juicio desde niveles bajos. Despacio o no, el riesgo de colisión sube igual.'}
+];
+var mythHits=0,mythDone={};
+MYTHS.forEach(function(m,i){
+  var d=document.createElement('div');d.className='card myth';
+  d.innerHTML='<h3 style="margin-top:0">Mito '+(i+1)+': “'+m.t+'”</h3><div class="btnrow"><button class="btn ghost mv">Verdadero</button><button class="btn ghost mf">Falso</button></div><p class="verdict"></p>';
+  var v=d.querySelector('.verdict');
+  function ans(saidTrue){if(mythDone[i])return;mythDone[i]=true;var ok=(saidTrue===!m.f? false : saidTrue===true&&m.f===true)||(saidTrue===m.f);ok=(saidTrue===m.f);if(ok)mythHits++;v.style.display='block';v.innerHTML=(ok?'✅ ¡Le atinaste! ':'❌ Casi. ')+m.e;$('#mythScore').textContent=mythHits}
+  d.querySelector('.mv').addEventListener('click',function(){ans(true)});
+  d.querySelector('.mf').addEventListener('click',function(){ans(false)});
+  $('#mythList').appendChild(d);
+});
+
+/* ---------- RETO ---------- */
+var reto=read('reto',{len:7,start:null,days:{},logs:{}});
+function renderReto(){
+  var g=$('#streakGrid');g.innerHTML='';
+  var today=new Date();today.setHours(0,0,0,0);
+  for(var i=0;i<reto.len;i++){
+    var cell=document.createElement('div');cell.className='day';cell.textContent=i+1;
+    if(reto.start){var d=new Date(reto.start);d.setDate(d.getDate()+i);var key=d.toISOString().slice(0,10);
+      if(reto.days[key])cell.classList.add('done');
+      if(d.getTime()===today.getTime())cell.classList.add('today');}
+    g.appendChild(cell);
+  }
+  var doneCount=Object.keys(reto.days).length;
+  var badges='';
+  if(doneCount>=3)badges+='<span class="badge">🔥 Racha de 3 días</span> ';
+  if(doneCount>=7)badges+='<span class="badge">🏅 Semana completa</span> ';
+  if(doneCount>=14)badges+='<span class="badge">💪 Dos semanas</span> ';
+  if(doneCount>=30)badges+='<span class="badge">👑 Mes completo</span>';
+  $('#badgeRow').innerHTML=badges;
+  if(reto.start)$('#retoMsg').textContent='Vas en '+doneCount+' día(s) sin alcohol de tu reto de '+reto.len+'. Tu racha se guarda solo en tu celular.';
+  var savedTotal=0;Object.keys(reto.logs).forEach(function(k){savedTotal+=+reto.logs[k].saved||0});
+  $('#retoLog').textContent=savedTotal?('Ahorro acumulado en el reto: '+fmt(savedTotal)+'.'):'';
+}
+$('#reto7').addEventListener('click',function(){reto.len=7;$('#reto7').classList.add('sel');$('#reto30').classList.remove('sel');store('reto',reto);renderReto()});
+$('#reto30').addEventListener('click',function(){reto.len=30;$('#reto30').classList.add('sel');$('#reto7').classList.remove('sel');store('reto',reto);renderReto()});
+$('#retoStart').addEventListener('click',function(){reto.start=new Date().toISOString().slice(0,10);reto.days={};store('reto',reto);renderReto();toast('Reto iniciado hoy. ¡Con todo!')});
+$('#retoCheck').addEventListener('click',function(){if(!reto.start){toast('Primero toca “Empezar hoy”');return}var key=new Date().toISOString().slice(0,10);reto.days[key]=true;store('reto',reto);renderReto();toast('Día marcado. Racha viva 🔥')});
+$('#sleepIn').addEventListener('input',function(){$('#sleepVal').textContent=this.value});
+$('#energyIn').addEventListener('input',function(){$('#energyVal').textContent=this.value});
+$('#saveDay').addEventListener('click',function(){var key=new Date().toISOString().slice(0,10);reto.logs[key]={sleep:$('#sleepIn').value,energy:$('#energyIn').value,saved:+$('#savedIn').value||0};store('reto',reto);renderReto();toast('Registro de hoy guardado en tu celular')});
+$('#certBtn').addEventListener('click',function(){
+  var doneCount=Object.keys(reto.days).length;
+  var c=document.createElement('canvas');c.width=1000;c.height=640;var x=c.getContext('2d');
+  x.fillStyle='#17202B';x.fillRect(0,0,1000,640);x.fillStyle='#F5A623';x.fillRect(0,0,1000,14);
+  x.fillStyle='#FFF8EC';x.textAlign='center';x.font='900 54px Archivo, sans-serif';x.fillText('VUELVE BIEN',500,150);
+  x.font='700 30px Archivo, sans-serif';x.fillStyle='#F5A623';x.fillText('Certificado de reto cumplido',500,215);
+  x.fillStyle='#FFF8EC';x.font='24px Inter, sans-serif';
+  x.fillText('Completaste '+doneCount+' día(s) sin alcohol',500,300);
+  x.fillText('en tu reto de '+reto.len+' días.',500,345);
+  x.font='20px Inter, sans-serif';x.fillText('“La noche no termina cuando la fiesta termina”',500,440);
+  x.fillText('UAA · Licenciatura en Enfermería · Diciembre de 2026',500,560);
+  var a=document.createElement('a');a.download='certificado-vuelve-bien.png';a.href=c.toDataURL('image/png');a.click();
+  toast('Certificado descargado');
+});
+if(reto.len===30){$('#reto30').classList.add('sel');$('#reto7').classList.remove('sel')}
+renderReto();
+
+/* ---------- CUERPO ---------- */
+var BODY={
+ cerebro:['🧠 Cerebro y decisiones','El alcohol frena la parte del cerebro que evalúa riesgos: por eso “se te hace fácil” manejar, pelear o mandar ese mensaje. También afecta memoria: los “no me acuerdo” son lagunas reales, no chiste.'],
+ higado:['🫘 Hígado','Tu hígado procesa aprox. una copa estándar por hora y no hay truco para acelerar eso. Con consumo frecuente se acumula grasa e inflamación aunque te sientas “que aguantas bien”.'],
+ corazon:['❤️ Corazón','Sube la presión y puede desordenar el ritmo del corazón, incluso en jóvenes y solo por una noche pesada. A la larga, el riesgo de problemas cardíacos crece con la cantidad.'],
+ estomago:['🤢 Estómago','Irrita el estómago y el esófago: náusea, vómito y gastritis son su firma. Comer antes ayuda a que se absorba más lento, pero no lo vuelve inofensivo.'],
+ sueno:['😴 Sueño','Te “apaga” rápido pero rompe tu sueño profundo: te mueves, despiertas y amanece como si no hubieras dormido. Por eso la cruda también es cansancio.'],
+ animo:['🎭 Ánimo','Al momento puede subir el ánimo, pero al bajar el efecto llega el bajón: ansiedad y tristeza, la famosa “cruda moral”. Si ya andas mal, el alcohol suele empeorarlo, no curarlo.']
+};
+$$('.bodypart').forEach(function(b){b.addEventListener('click',function(){var v=BODY[b.getAttribute('data-body')];$('#bodyOut').innerHTML='<b>'+v[0]+'</b><p style="margin:4px 0 0">'+v[1]+'</p>'})});
+
+/* ---------- HISTORIAS: juego ---------- */
+var GAME=[
+ {t:'Acordar conductor designado antes de salir',better:true},
+ {t:'Subirse con alguien que también tomó “porque vive cerca”',better:false},
+ {t:'Intercalar agua entre tragos',better:true},
+ {t:'Seguir tomando porque el grupo presiona',better:false},
+ {t:'Compartir ubicación con una persona de confianza',better:true},
+ {t:'Manejar “despacio y con cuidado” después de tomar',better:false},
+ {t:'Avisar “ya llegué bien” al llegar a casa',better:true},
+ {t:'Dejar solo a un amigo que no despierta “para que duerma”',better:false}
+];
+var gScore=0,gDone=0;
+GAME.forEach(function(g){
+  var d=document.createElement('div');d.style.margin='12px 0';d.style.borderBottom='1px solid var(--line)';d.style.paddingBottom='12px';
+  d.innerHTML='<p style="margin:0 0 8px;font-weight:600">'+g.t+'</p><div class="btnrow" style="margin-top:0"><button class="btn ghost gb">→ Mejor</button><button class="btn ghost gw">→ Peor</button></div><p class="mini gm" style="margin-top:6px"></p>';
+  function pick(isBetter){if(d.dataset.done)return;d.dataset.done='1';gDone++;var ok=isBetter===g.better;if(ok)gScore++;d.querySelector('.gm').textContent=ok?'✅ Correcto.':'❌ Ojo: eso lleva la noche a '+(g.better?'mejor':'peor')+'.';$('#dragScore').textContent='Llevas '+gScore+' de '+gDone+' (total: '+GAME.length+').'}
+  d.querySelector('.gb').addEventListener('click',function(){pick(true)});
+  d.querySelector('.gw').addEventListener('click',function(){pick(false)});
+  $('#dragGame').appendChild(d);
+});
+
+/* ---------- TIPO DE BEBEDOR ---------- */
+var TQ=[
+ {q:'Es viernes en la noche. Tú…',o:[['Sales con tu grupo sí o sí', 'fiestero'],['Una o dos con amigos, tranqui','social'],['Plan casero, peli y cena','tranquis'],['Plan sin alcohol y a dormir temprano','sober']]},
+ {q:'En la fiesta, tu trago es…',o:[['El que siga, sin contar','fiestero'],['El de la plática, dura toda la noche','social'],['Uno para brindar y ya','tranquis'],['Agua fresca o chela 0.0, con estilo','sober']]},
+ {q:'El precopeo para ti es…',o:[['Donde de verdad empieza la peda','fiestero'],['Un rato de plática antes de salir','social'],['Casi nunca; llego directo','tranquis'],['Mi momento de armar el plan de regreso','sober']]},
+ {q:'Al día siguiente valoras más…',o:[['Que la fiesta haya valido la cruda','fiestero'],['Los recuerdos con tu grupo','social'],['No haber gastado de más','tranquis'],['Despertar fresco, sin cruda','sober']]},
+ {q:'Si un amigo dice “hoy no tomo”, tú…',o:[['Intentas convencerlo “nomás hoy”','fiestero'],['Lo apoyas y brindan con lo que traiga','social'],['Te sumas algunos días también','tranquis'],['Es tu frase de cada semana','sober']]}
+];
+var TYPES={
+ fiestero:['🎉 El Fiestero','La fiesta te llama y tú contestas. Tu superpoder es el ambiente; tu kriptonita, no saber cuándo parar. Tu plan ideal: nivel 2 de “Mi plan de la noche” y un límite fijado ANTES de salir.'],
+ social:['🥂 El Social','Tomas por la compañía, no por el trago. Eres quien puede hacer que el grupo acuerde el regreso sin matar el ambiente: úsalo, ese liderazgo vale oro a las 2 a.m.'],
+ tranquis:['😌 El de Tranquis','Poco y con calma: disfrutas sin excesos. Cuida que el “tranqui” no se te vaya en precopeos largos y mantén tu acuerdo de regreso siempre, aunque tomes poco.'],
+ sober:['🌱 El Sober Curious','Estás probando que la fiesta también se disfruta sin alcohol: dormir bien, cero cruda y dinero en la bolsa. La sección Sober curious está hecha para ti.']
+};
+var tStep=0,tScore={fiestero:0,social:0,tranquis:0,sober:0};
+function renderTipo(){
+  var body=$('#tipoBody');
+  if(tStep>=TQ.length){
+    var best='social',max=-1;['fiestero','social','tranquis','sober'].forEach(function(k){if(tScore[k]>max){max=tScore[k];best=k}});
+    var v=TYPES[best];
+    body.innerHTML='<p class="mini">Tu resultado</p><p class="bigresult">'+v[0]+'</p><p>'+v[1]+'</p><div class="btnrow"><button class="btn wa" id="shT">Compartir por WhatsApp</button><button class="btn ghost" id="reT">Repetir</button><button class="btn" data-go="audit">Ahora el test serio (AUDIT-C)</button></div>';
+    document.getElementById('shT').addEventListener('click',function(){shareWA('En Vuelve Bien salí como “'+v[0]+'”. ¿Tú qué tipo de bebedor eres?')});
+    document.getElementById('reT').addEventListener('click',function(){tStep=0;tScore={fiestero:0,social:0,tranquis:0,sober:0};renderTipo()});
+    return;
+  }
+  var q=TQ[tStep];
+  body.innerHTML='<p class="mini">Pregunta '+(tStep+1)+' de 5</p><div class="progress"><i style="width:'+((tStep)/5*100)+'%"></i></div><h2 style="font-size:21px">'+q.q+'</h2>';
+  q.o.forEach(function(op){var b=document.createElement('button');b.className='opt';b.textContent=op[0];b.addEventListener('click',function(){tScore[op[1]]++;tStep++;renderTipo()});body.appendChild(b)});
+}
+renderTipo();
+</script>
+</body>
+</html>
