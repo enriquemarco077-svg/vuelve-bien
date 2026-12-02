@@ -616,8 +616,9 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
     <div class="btnrow">
       <button class="btn amber" id="dlBadge">⬇ Descargar mi insignia</button>
       <button class="btn wa" id="shBadge">↗ Compartir</button>
+      <button class="btn ghost" id="shuffleBadge" type="button">🔀 Otra frase</button>
     </div>
-    <p class="mini">Descárgala y súbela a tus historias o mándala a tu grupo: que se sepa que en este grupo sí se vuelve bien. La fecha de la tarjeta es la de hoy.</p>
+    <p class="mini">Descárgala y súbela a tus historias o mándala a tu grupo: que se sepa que en este grupo sí se vuelve bien. La fecha de la tarjeta es la de hoy. La frase cambia cada vez: toca «Otra frase» hasta encontrar la que más te guste.</p>
   </div>
 </section>
 
@@ -1311,23 +1312,51 @@ function buildTipoCard(){
 }
 
 /* Insignia “Volví bien”: la misma tarjeta bonita en su apartado y al cerrar la noche */
+var BADGE_PHRASES=[
+  'Volviste bien. La noche no termina cuando la fiesta termina.',
+  'Volviste bien. Mañana también cuenta.',
+  'Volviste bien. Tus amigos también quieren verte mañana.',
+  'Volviste bien. Cuidarte también es fiesta.',
+  'Volviste bien. Hoy descansas, mañana brillas.',
+  'Volviste bien. El mejor plan fue volver a casa.'
+];
+var lastBadgePhrase=null;
+var currentBadgePhrase=null;
+function pickBadgePhrase(except){
+  if(BADGE_PHRASES.length<=1)return BADGE_PHRASES[0];
+  var phrase;
+  do{phrase=BADGE_PHRASES[Math.floor(Math.random()*BADGE_PHRASES.length)]}while(phrase===except);
+  return phrase;
+}
 var badgeCanvas=null;
-function buildBadgeCard(extraBlocks){
+function buildBadgeCard(extraBlocks,forcedPhrase){
+  var phrase=forcedPhrase||pickBadgePhrase(lastBadgePhrase);
+  lastBadgePhrase=phrase;
   var blocks=[
-    {type:'big',text:'Volviste bien. La noche no termina cuando la fiesta termina.',color:'#F7D774'},
+    {type:'big',text:phrase,color:'#F7D774'},
     {type:'text',text:'💧 Hidrátate · 🍽️ Come · 😴 Descansa',color:'#CFE8E2'}
   ];
   if(extraBlocks)blocks=blocks.concat(extraBlocks);
   blocks.push({type:'stat',label:'Fecha',value:planFecha()});
-  return vbCard({chip:'INSIGNIA · VOLVÍ BIEN',chipColor:'#C07F00',title:'🌙 Volví bien',deco:'casa',blocks:blocks});
+  var card=vbCard({chip:'INSIGNIA · VOLVÍ BIEN',chipColor:'#C07F00',title:'🌙 Volví bien',deco:'casa',blocks:blocks});
+  card.__phrase=phrase;
+  return card;
 }
 function renderBadge(){
   badgeCanvas=buildBadgeCard(null);
-  vbShowPreview(document.getElementById('badgePreview'),badgeCanvas,'Mi insignia Volví bien de Vuelve Bien: tarjeta de noche con luna, estrellas y una casita, con la frase «Volviste bien. La noche no termina cuando la fiesta termina», el recordatorio Hidrátate, Come, Descansa y la fecha de hoy');
+  currentBadgePhrase=badgeCanvas.__phrase;
+  vbShowPreview(document.getElementById('badgePreview'),badgeCanvas,'Mi insignia Volví bien de Vuelve Bien: tarjeta de noche con luna, estrellas y una casita, con la frase «'+currentBadgePhrase+'», el recordatorio Hidrátate, Come, Descansa y la fecha de hoy');
 }
 renderBadge();
 $('#dlBadge').addEventListener('click',function(){if(!badgeCanvas)renderBadge();vbDownload(badgeCanvas,'mi-insignia-volvi-bien.png')});
-$('#shBadge').addEventListener('click',function(){if(!badgeCanvas)renderBadge();vbShare(badgeCanvas,'mi-insignia-volvi-bien.png','Volví bien 🌙 Mi insignia de Vuelve Bien: «Volviste bien. La noche no termina cuando la fiesta termina». Hidrátate · Come · Descansa. El regreso también se planea 👉 '+VB_URL)});
+$('#shBadge').addEventListener('click',function(){if(!badgeCanvas)renderBadge();var phrase=(badgeCanvas&&badgeCanvas.__phrase)||currentBadgePhrase||BADGE_PHRASES[0];vbShare(badgeCanvas,'mi-insignia-volvi-bien.png','Volví bien 🌙 Mi insignia de Vuelve Bien: «'+phrase+'». Hidrátate · Come · Descansa. El regreso también se planea 👉 '+VB_URL)});
+var shuffleBadgeBtn=document.getElementById('shuffleBadge');
+if(shuffleBadgeBtn)shuffleBadgeBtn.addEventListener('click',function(){
+  var previous=currentBadgePhrase;
+  badgeCanvas=buildBadgeCard(null,pickBadgePhrase(previous));
+  currentBadgePhrase=badgeCanvas.__phrase;
+  vbShowPreview(document.getElementById('badgePreview'),badgeCanvas,'Mi insignia Volví bien de Vuelve Bien: tarjeta de noche con luna, estrellas y una casita, con la frase «'+currentBadgePhrase+'», el recordatorio Hidrátate, Come, Descansa y la fecha de hoy');
+});
 
 /* Cierre de la noche: la misma insignia, con el resumen de tu noche */
 window.__closeCanvas=null;
