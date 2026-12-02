@@ -150,6 +150,24 @@ label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .tourdots{display:flex;gap:6px;margin:8px 0 2px}
 .tourdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .tourdots i.on{background:var(--amber)}
+/* === Radar en las partes tocables del esquema === */
+.bp-zone .radar{fill:none;stroke:var(--amber);stroke-width:2.5;pointer-events:none;transform-box:fill-box;transform-origin:center;opacity:0;animation:radarPulse 2.8s ease-out infinite}
+@keyframes radarPulse{0%{transform:scale(.3);opacity:.95}60%{opacity:.35}100%{transform:scale(1.75);opacity:0}}
+.bp-zone.active .radar{animation:none;opacity:0}
+@media (prefers-reduced-motion: reduce){.bp-zone .radar{animation:none;opacity:.45;transform:none}}
+/* === Hoja inferior (bottom sheet) para ver la info del cuerpo en celular === */
+.sheetbackdrop{position:fixed;inset:0;background:rgba(8,12,18,.55);z-index:84;opacity:0;transition:opacity .3s ease}
+.sheetbackdrop.open{opacity:1}
+.bottomsheet{position:fixed;left:0;right:0;bottom:0;z-index:85;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .32s ease;display:flex;flex-direction:column;max-height:84dvh;padding-bottom:env(safe-area-inset-bottom)}
+.bottomsheet[hidden]{display:none}
+.bottomsheet.open{transform:translateY(0)}
+.sheethead{position:relative;display:flex;justify-content:center;padding:10px 56px 2px;flex:0 0 auto}
+.sheetgrab{width:44px;height:5px;border-radius:99px;background:var(--line)}
+.sheetclose{position:absolute;top:6px;right:10px;width:44px;height:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:900;display:grid;place-items:center;z-index:2}
+.sheetbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 20px}
+@media(min-width:681px){.bottomsheet,.sheetbackdrop{display:none!important}}
+@media(max-width:680px){#bodyOut,#tourBox{display:none!important}}
+@media (prefers-reduced-motion: reduce){.bottomsheet,.sheetbackdrop{transition:none}}
 .bodypart{display:block;width:100%;margin:6px 0;text-align:left}
 details{border:1.5px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0;background:var(--card)}
 summary{font-weight:800;cursor:pointer;padding:10px 0}
@@ -505,7 +523,7 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
       <button id="modeDurante" class="sel" type="button">🌙 Durante la peda</button>
       <button id="modeCruda" type="button">🤕 En la cruda</button>
     </div>
-    <p class="mini" style="margin-top:10px">El interruptor cambia lo que cuenta cada parte del cuerpo. Toca el esquema o los botones de abajo.</p>
+    <p class="mini" style="margin-top:10px">El interruptor cambia lo que cuenta cada parte del cuerpo. Toca una parte del esquema (las que palpitan con un anillo ámbar) o los botones de abajo: en el celular, su explicación se abre en un panel desde abajo, sin que tengas que subir ni bajar.</p>
     <div class="bodylayout">
       <div class="bodymap">
         <svg viewBox="0 0 260 560" role="img" aria-label="Esquema del cuerpo humano con 12 partes para tocar: cerebro, ojos, boca, sueño, corazón, hígado, estómago, páncreas, riñones, vejiga, piel y músculos">
@@ -521,42 +539,50 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
             <ellipse class="zfill" cx="130" cy="46" rx="17" ry="12"/>
             <path class="zline" d="M120 40 q5 6 0 12 M130 38 q5 7 0 14 M140 40 q5 6 0 12" style="stroke-width:2.2"/>
             <circle class="zhit" cx="130" cy="46" r="22"/>
+            <circle class="radar" cx="130" cy="46" r="15"/>
             <text x="130" y="14" text-anchor="middle">Cerebro</text>
           </g>
           <g class="bp-zone" data-body="sueno" tabindex="0" role="button" aria-label="Sueño y sistema nervioso">
             <path class="zfill" transform="translate(193,14)" d="M15 1 A12 12 0 1 0 15 25 A9.5 9.5 0 1 1 15 1 Z"/>
             <circle class="zhit" cx="205" cy="26" r="20"/>
+            <circle class="radar" cx="205" cy="26" r="12" style="animation-delay:-1.9s"/>
             <text x="205" y="52" text-anchor="middle">Sueño</text>
           </g>
           <g class="bp-zone" data-body="ojos" tabindex="0" role="button" aria-label="Ojos y visión">
             <circle class="zfill" cx="118" cy="62" r="4.5"/>
             <circle class="zfill" cx="142" cy="62" r="4.5"/>
             <circle class="zhit" cx="130" cy="62" r="17"/>
+            <circle class="radar" cx="130" cy="62" r="11" style="animation-delay:-.7s"/>
             <text x="180" y="66">Ojos</text>
           </g>
           <g class="bp-zone" data-body="boca" tabindex="0" role="button" aria-label="Boca y garganta">
             <path class="zline" d="M118 82 Q130 89 142 82"/>
             <circle class="zhit" cx="130" cy="83" r="15"/>
+            <circle class="radar" cx="130" cy="83" r="10" style="animation-delay:-1.3s"/>
             <text x="88" y="87" text-anchor="end">Boca</text>
           </g>
           <g class="bp-zone" data-body="corazon" tabindex="0" role="button" aria-label="Corazón">
             <path class="zfill" d="M108 186 C104 178 88 168 88 156 C88 147 95 142 102 142 C105 142 107 144 108 146 C109 144 111 142 114 142 C121 142 128 147 128 156 C128 168 112 178 108 186 Z"/>
             <circle class="zhit" cx="108" cy="162" r="24"/>
+            <circle class="radar" cx="108" cy="162" r="16" style="animation-delay:-.4s"/>
             <text x="72" y="166" text-anchor="end">Corazón</text>
           </g>
           <g class="bp-zone" data-body="higado" tabindex="0" role="button" aria-label="Hígado">
             <path class="zfill" d="M84 210 Q84 199 96 199 L136 199 Q144 199 143 208 L141 220 Q140 229 130 229 L96 229 Q85 229 84 220 Z"/>
             <circle class="zhit" cx="113" cy="214" r="24"/>
+            <circle class="radar" cx="113" cy="214" r="16" style="animation-delay:-1.1s"/>
             <text x="72" y="218" text-anchor="end">Hígado</text>
           </g>
           <g class="bp-zone" data-body="estomago" tabindex="0" role="button" aria-label="Estómago">
             <ellipse class="zfill" cx="158" cy="226" rx="15" ry="19" transform="rotate(14 158 226)"/>
             <circle class="zhit" cx="158" cy="226" r="24"/>
+            <circle class="radar" cx="158" cy="226" r="16" style="animation-delay:-1.7s"/>
             <text x="188" y="222">Estómago</text>
           </g>
           <g class="bp-zone" data-body="pancreas" tabindex="0" role="button" aria-label="Páncreas">
             <rect class="zfill" x="110" y="240" width="40" height="11" rx="5.5"/>
             <circle class="zhit" cx="130" cy="245" r="17"/>
+            <circle class="radar" cx="130" cy="245" r="11" style="animation-delay:-2.2s"/>
             <text x="188" y="250">Páncreas</text>
           </g>
           <g class="bp-zone" data-body="rinones" tabindex="0" role="button" aria-label="Riñones">
@@ -564,22 +590,28 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
             <ellipse class="zfill" cx="165" cy="268" rx="8" ry="13" transform="rotate(12 165 268)"/>
             <circle class="zhit" cx="95" cy="268" r="17"/>
             <circle class="zhit" cx="165" cy="268" r="17"/>
+            <circle class="radar" cx="95" cy="268" r="11" style="animation-delay:-.9s"/>
+            <circle class="radar" cx="165" cy="268" r="11" style="animation-delay:-1.5s"/>
             <text x="72" y="272" text-anchor="end">Riñones</text>
           </g>
           <g class="bp-zone" data-body="vejiga" tabindex="0" role="button" aria-label="Vejiga">
             <circle class="zfill" cx="130" cy="292" r="10"/>
             <circle class="zhit" cx="130" cy="292" r="18"/>
+            <circle class="radar" cx="130" cy="292" r="12" style="animation-delay:-2s"/>
             <text x="188" y="296">Vejiga</text>
           </g>
           <g class="bp-zone" data-body="piel" tabindex="0" role="button" aria-label="Piel">
             <circle class="zfill" cx="193" cy="182" r="8"/>
             <circle cx="193" cy="182" r="13" fill="none" style="stroke:var(--teal)" stroke-width="1.6" stroke-dasharray="4 3" opacity=".6"/>
             <circle class="zhit" cx="193" cy="182" r="19"/>
+            <circle class="radar" cx="193" cy="182" r="12" style="animation-delay:-.2s"/>
             <text x="216" y="186">Piel</text>
           </g>
           <g class="bp-zone" data-body="musculos" tabindex="0" role="button" aria-label="Músculos y piernas">
             <path class="zstroke" d="M106 316 L100 496"/>
             <path class="zstroke" d="M154 316 L160 496"/>
+            <circle class="radar" cx="103" cy="405" r="12" style="animation-delay:-.6s"/>
+            <circle class="radar" cx="157" cy="405" r="12" style="animation-delay:-1.4s"/>
             <text x="130" y="540" text-anchor="middle">Músculos y piernas</text>
           </g>
         </svg>
@@ -811,6 +843,14 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
       <button class="btn ghost" id="consentNo">No, solo esta vez</button>
     </div>
   </div>
+</div>
+<div class="sheetbackdrop" id="sheetBackdrop" hidden></div>
+<div class="bottomsheet" id="bodySheet" hidden role="dialog" aria-label="Información de la parte del cuerpo">
+  <div class="sheethead">
+    <span class="sheetgrab" aria-hidden="true"></span>
+    <button class="sheetclose" id="sheetClose" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="sheetbody" id="sheetBody"></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1151,6 +1191,72 @@ $('#tourNext').addEventListener('click',function(){
   tourStep++;renderTour();
 });
 $('#tourExit').addEventListener('click',function(){endTour()});
+
+/* ---------- Hoja inferior (bottom sheet) en celular: la info del cuerpo sin subir ni bajar ---------- */
+var sheetMQ=window.matchMedia('(max-width:680px)');
+var sheetEl=$('#bodySheet'), sheetBd=$('#sheetBackdrop'), sheetBody=$('#sheetBody'), sheetOpen=false;
+function sheetHTML(){
+  if(tourStep>=0){
+    var s=TOUR[tourStep],dots='';
+    TOUR.forEach(function(_,i){dots+='<i class="'+(i<=tourStep?'on':'')+'"></i>'});
+    return '<p class="mini" style="margin:0">RECORRIDO DEL ALCOHOL · PASO '+(tourStep+1)+' DE '+TOUR.length+'</p>'
+      +'<div class="tourdots">'+dots+'</div>'
+      +'<h3 style="font-size:21px;margin:6px 0 4px">'+(tourStep+1)+'. '+s.t+'</h3>'
+      +'<p style="margin:0">'+s.x+'</p>'
+      +'<div class="btnrow"><button class="btn amber" type="button" data-sheet="tourNext">'+(tourStep>=TOUR.length-1?'Terminar recorrido ✓':'Siguiente paso ›')+'</button>'
+      +'<button class="btn ghost" type="button" data-sheet="tourExit">Salir del recorrido</button></div>';
+  }
+  var v=BODY[bodySel];if(!v)return '';
+  return '<p class="mini" style="margin:0">'+(bodyMode==='durante'?'🌙 DURANTE LA PEDA':'🤕 EN LA CRUDA · AL DÍA SIGUIENTE')+'</p>'
+    +'<h3 style="font-size:22px;margin:2px 0 10px">'+v.name+'</h3>'
+    +'<div class="seg" role="group" aria-label="Momento: durante la peda o en la cruda">'
+    +'<button type="button" data-sheet="modeDurante" class="'+(bodyMode==='durante'?'sel':'')+'">🌙 Durante la peda</button>'
+    +'<button type="button" data-sheet="modeCruda" class="'+(bodyMode==='cruda'?'sel':'')+'">🤕 En la cruda</button></div>'
+    +'<div class="bodypanel'+(bodyMode==='cruda'?' cruda':'')+'" style="margin-top:12px"><p style="margin:0">'+v[bodyMode]+'</p>'
+    +'<div class="datobox"><b>💡 Dato curioso</b><p style="margin:4px 0 0">'+v.dato+'</p></div>'
+    +'<p style="margin:12px 0 0"><b>Cuídate:</b> '+v.tip+'</p></div>'
+    +'<div class="btnrow"><button class="btn amber" type="button" data-sheet="dl">⬇ Descargar su tarjeta</button>'
+    +'<button class="btn wa" type="button" data-sheet="share">↗ Compartir</button></div>'
+    +'<p class="mini">Su tarjeta trae la parte, qué le pasa en la peda y en la cruda, y su dato curioso.</p>';
+}
+function syncSheet(){if(sheetOpen)sheetBody.innerHTML=sheetHTML()}
+function openSheet(){
+  if(!sheetMQ.matches||!sheetEl)return;
+  sheetBody.innerHTML=sheetHTML();
+  sheetEl.hidden=false;sheetBd.hidden=false;sheetOpen=true;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sheetEl.classList.add('open');sheetBd.classList.add('open')})});
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  if(!sheetOpen)return;
+  sheetOpen=false;sheetEl.classList.remove('open');sheetBd.classList.remove('open');
+  document.body.style.overflow='';
+  setTimeout(function(){if(!sheetOpen){sheetEl.hidden=true;sheetBd.hidden=true}},340);
+}
+$('#sheetClose').addEventListener('click',closeSheet);
+sheetBd.addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+document.addEventListener('click',function(e){if(e.target.closest('[data-go]')||e.target.closest('#helpFab'))closeSheet()});
+window.addEventListener('resize',function(){if(!sheetMQ.matches)closeSheet()});
+sheetBody.addEventListener('click',function(e){
+  var b=e.target.closest('[data-sheet]');if(!b)return;
+  var a=b.getAttribute('data-sheet');
+  if(a==='modeDurante'){$('#modeDurante').click()}
+  else if(a==='modeCruda'){$('#modeCruda').click()}
+  else if(a==='dl'){$('#dlBody').click();return}
+  else if(a==='share'){$('#shBodyImg').click();return}
+  else if(a==='tourNext'){$('#tourNext').click();if(tourStep<0){closeSheet();return}}
+  else if(a==='tourExit'){$('#tourExit').click();closeSheet();return}
+  syncSheet();
+});
+$$('.bp-zone').forEach(function(z){
+  z.addEventListener('click',function(){if(BODY[z.getAttribute('data-body')])openSheet()});
+  z.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&BODY[z.getAttribute('data-body')])openSheet()});
+});
+$('#partChips').addEventListener('click',function(e){if(e.target.closest('.partchip'))openSheet()});
+$('#tourBtn').addEventListener('click',function(){openSheet()});
+$('#modeDurante').addEventListener('click',syncSheet);
+$('#modeCruda').addEventListener('click',syncSheet);
 
 /* ---------- HISTORIAS: juego ---------- */
 var GAME=[
