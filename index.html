@@ -117,6 +117,39 @@ label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 .myth .verdict{font-weight:800;margin-top:10px;display:none}
 .bodywrap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
 @media(max-width:560px){.bodywrap{grid-template-columns:120px 1fr}}
+/* === Mapa corporal esquemático === */
+.bodylayout{display:grid;grid-template-columns:292px 1fr;gap:20px;align-items:start}
+@media(max-width:680px){.bodylayout{grid-template-columns:1fr}.bodymap{max-width:300px;margin:0 auto}}
+.bodymap svg{width:100%;height:auto;display:block}
+.bodymap .sil{fill:var(--teal2);stroke:var(--line);stroke-width:1.5}
+.bodymap .sil-line{stroke:var(--teal2);stroke-width:24;stroke-linecap:round;fill:none}
+.bp-zone{cursor:pointer;outline:none}
+.bp-zone .zfill{fill:var(--teal);opacity:.5;transition:fill .2s,opacity .2s}
+.bp-zone .zstroke{stroke:var(--teal);opacity:.5;stroke-width:30;stroke-linecap:round;fill:none;transition:stroke .2s,opacity .2s}
+.bp-zone .zline{stroke:var(--teal);opacity:.55;stroke-width:3.5;fill:none;stroke-linecap:round;transition:stroke .2s,opacity .2s}
+.bp-zone .zhit{fill:#fff;opacity:0}
+.bp-zone text{fill:var(--muted);font-size:11.5px;font-weight:700;font-family:Inter,system-ui,sans-serif}
+.bp-zone.active .zfill{fill:var(--amber);opacity:1}
+.bp-zone.active .zstroke{stroke:var(--amber);opacity:1}
+.bp-zone.active .zline{stroke:var(--amber);opacity:1}
+.bp-zone.active text{fill:var(--ink)}
+.bp-zone.active{filter:drop-shadow(0 0 7px rgba(245,166,35,.9))}
+.bp-zone .veins{stroke:var(--coral);stroke-width:3;fill:none;stroke-linecap:round;opacity:.16;transition:opacity .2s}
+.bp-zone.active .veins{opacity:1;stroke:var(--amber)}
+.seg{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:none;background:transparent;border-radius:999px;font-weight:800;padding:10px 6px;color:var(--muted);min-height:44px;font-size:15px}
+.seg button.sel{background:var(--amber);color:#17202B;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.bodypanel{border-radius:var(--radius);padding:18px;margin-top:14px;border:1.5px solid var(--line);background:var(--amber2)}
+.bodypanel.cruda{background:var(--coral2)}
+.bodypanel h3{font-size:21px;margin:2px 0 6px}
+.bodypanel p{margin:0}
+.datobox{background:var(--card);border:1.5px dashed var(--amber);border-radius:14px;padding:12px 14px;margin-top:14px}
+.partchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.partchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:700;min-height:44px;box-shadow:var(--shadow)}
+.partchip.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tourdots{display:flex;gap:6px;margin:8px 0 2px}
+.tourdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tourdots i.on{background:var(--amber)}
 .bodypart{display:block;width:100%;margin:6px 0;text-align:left}
 details{border:1.5px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0;background:var(--card)}
 summary{font-weight:800;cursor:pointer;padding:10px 0}
@@ -254,7 +287,7 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
     <button class="toolbtn" data-go="mitos"><span class="tag">Verdadero o falso</span><b>Cazador de mitos</b><span>¿El café te baja la peda? ¿La cruda se cura con otra chela? Pon a prueba lo que “todos saben”.</span><span class="openhint">Toca para abrir →</span></button>
     <button class="toolbtn" data-go="reto"><span class="tag">7 o 30 días</span><b>Reto con racha</b><span>Días sin alcohol, insignias y registro de sueño, energía y ahorro. Empieza el día que quieras.</span><span class="openhint">Toca para abrir →</span></button>
     <button class="toolbtn" data-go="tipo"><span class="tag">Para compartir</span><b>¿Qué tipo de bebedor eres?</b><span>5 preguntas, un resultado: El Social, El de Tranquis, El Fiestero o El Sober Curious.</span><span class="openhint">Toca para abrir →</span></button>
-    <button class="toolbtn" data-go="cuerpo"><span class="tag">Toca y descubre</span><b>Mapa corporal</b><span>Cerebro, hígado, corazón, estómago, sueño y ánimo: qué hace el alcohol en cada uno, en 2 líneas.</span><span class="openhint">Toca para abrir →</span></button>
+    <button class="toolbtn" data-go="cuerpo"><span class="tag">Toca y descubre</span><b>Mapa corporal</b><span>12 partes para tocar: qué pasa en la peda y en la cruda, un dato curioso de cada una y el recorrido del alcohol paso a paso.</span><span class="openhint">Toca para abrir →</span></button>
   </div>
   <div class="alarm" style="margin-top:20px">
     <h3>Señales de alarma — apréndetelas tal cual</h3>
@@ -466,31 +499,113 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
 <section class="page" id="p-cuerpo">
   <p class="kicker">Toca una parte</p>
   <h1 style="font-size:34px;margin:6px 0"><span class="secicon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="5.5" fill="#F5A623"/><path d="M24 17v13M13 22.5h22M24 30l-6.5 12M24 30l6.5 12" stroke="#0E7C6B" stroke-width="3.2" stroke-linecap="round"/></svg></span>Tu cuerpo en la peda (y en la cruda)</h1>
-  <p class="lede">Sin clases de anatomía: lo que pasa en cada parte, en 2 líneas y en tu idioma.</p>
+  <p class="lede">Un esquema de tu cuerpo con 12 partes para tocar: qué le pasa a cada una <b>durante la peda</b> y <b>en la cruda</b>, un dato curioso y cómo cuidarla. O sigue el recorrido del alcohol paso a paso.</p>
   <div class="card">
-    <div class="bodywrap">
-      <svg viewBox="0 0 120 260" width="100%" role="img" aria-label="Silueta corporal">
-        <circle cx="60" cy="26" r="20" fill="var(--amber)"/>
-        <rect x="38" y="50" width="44" height="80" rx="18" fill="var(--teal)" opacity=".85"/>
-        <rect x="14" y="56" width="14" height="70" rx="7" fill="var(--teal)" opacity=".6"/>
-        <rect x="92" y="56" width="14" height="70" rx="7" fill="var(--teal)" opacity=".6"/>
-        <rect x="40" y="132" width="16" height="95" rx="8" fill="var(--nav)" opacity=".75"/>
-        <rect x="64" y="132" width="16" height="95" rx="8" fill="var(--nav)" opacity=".75"/>
-      </svg>
+    <div class="seg" role="group" aria-label="Momento: durante la peda o en la cruda">
+      <button id="modeDurante" class="sel" type="button">🌙 Durante la peda</button>
+      <button id="modeCruda" type="button">🤕 En la cruda</button>
+    </div>
+    <p class="mini" style="margin-top:10px">El interruptor cambia lo que cuenta cada parte del cuerpo. Toca el esquema o los botones de abajo.</p>
+    <div class="bodylayout">
+      <div class="bodymap">
+        <svg viewBox="0 0 260 560" role="img" aria-label="Esquema del cuerpo humano con 12 partes para tocar: cerebro, ojos, boca, sueño, corazón, hígado, estómago, páncreas, riñones, vejiga, piel y músculos">
+          <path class="sil-line" d="M78 124 L56 256"/>
+          <path class="sil-line" d="M182 124 L204 256"/>
+          <path class="sil" d="M74 128 Q74 110 98 108 L162 108 Q186 110 186 128 L180 296 Q178 312 162 312 L98 312 Q82 312 80 296 Z"/>
+          <rect class="sil" x="119" y="95" width="22" height="18"/>
+          <circle class="sil" cx="130" cy="62" r="37"/>
+          <g class="bp-zone" data-body="sangre" aria-hidden="true">
+            <path class="veins" d="M130 114 C124 150 138 180 130 214 C124 240 134 268 130 298 M130 158 L103 176 M130 158 L159 172 M128 236 L99 252 M128 236 L161 250"/>
+          </g>
+          <g class="bp-zone" data-body="cerebro" tabindex="0" role="button" aria-label="Cerebro y decisiones">
+            <ellipse class="zfill" cx="130" cy="46" rx="17" ry="12"/>
+            <path class="zline" d="M120 40 q5 6 0 12 M130 38 q5 7 0 14 M140 40 q5 6 0 12" style="stroke-width:2.2"/>
+            <circle class="zhit" cx="130" cy="46" r="22"/>
+            <text x="130" y="14" text-anchor="middle">Cerebro</text>
+          </g>
+          <g class="bp-zone" data-body="sueno" tabindex="0" role="button" aria-label="Sueño y sistema nervioso">
+            <path class="zfill" transform="translate(193,14)" d="M15 1 A12 12 0 1 0 15 25 A9.5 9.5 0 1 1 15 1 Z"/>
+            <circle class="zhit" cx="205" cy="26" r="20"/>
+            <text x="205" y="52" text-anchor="middle">Sueño</text>
+          </g>
+          <g class="bp-zone" data-body="ojos" tabindex="0" role="button" aria-label="Ojos y visión">
+            <circle class="zfill" cx="118" cy="62" r="4.5"/>
+            <circle class="zfill" cx="142" cy="62" r="4.5"/>
+            <circle class="zhit" cx="130" cy="62" r="17"/>
+            <text x="180" y="66">Ojos</text>
+          </g>
+          <g class="bp-zone" data-body="boca" tabindex="0" role="button" aria-label="Boca y garganta">
+            <path class="zline" d="M118 82 Q130 89 142 82"/>
+            <circle class="zhit" cx="130" cy="83" r="15"/>
+            <text x="88" y="87" text-anchor="end">Boca</text>
+          </g>
+          <g class="bp-zone" data-body="corazon" tabindex="0" role="button" aria-label="Corazón">
+            <path class="zfill" d="M108 186 C104 178 88 168 88 156 C88 147 95 142 102 142 C105 142 107 144 108 146 C109 144 111 142 114 142 C121 142 128 147 128 156 C128 168 112 178 108 186 Z"/>
+            <circle class="zhit" cx="108" cy="162" r="24"/>
+            <text x="72" y="166" text-anchor="end">Corazón</text>
+          </g>
+          <g class="bp-zone" data-body="higado" tabindex="0" role="button" aria-label="Hígado">
+            <path class="zfill" d="M84 210 Q84 199 96 199 L136 199 Q144 199 143 208 L141 220 Q140 229 130 229 L96 229 Q85 229 84 220 Z"/>
+            <circle class="zhit" cx="113" cy="214" r="24"/>
+            <text x="72" y="218" text-anchor="end">Hígado</text>
+          </g>
+          <g class="bp-zone" data-body="estomago" tabindex="0" role="button" aria-label="Estómago">
+            <ellipse class="zfill" cx="158" cy="226" rx="15" ry="19" transform="rotate(14 158 226)"/>
+            <circle class="zhit" cx="158" cy="226" r="24"/>
+            <text x="188" y="222">Estómago</text>
+          </g>
+          <g class="bp-zone" data-body="pancreas" tabindex="0" role="button" aria-label="Páncreas">
+            <rect class="zfill" x="110" y="240" width="40" height="11" rx="5.5"/>
+            <circle class="zhit" cx="130" cy="245" r="17"/>
+            <text x="188" y="250">Páncreas</text>
+          </g>
+          <g class="bp-zone" data-body="rinones" tabindex="0" role="button" aria-label="Riñones">
+            <ellipse class="zfill" cx="95" cy="268" rx="8" ry="13" transform="rotate(-12 95 268)"/>
+            <ellipse class="zfill" cx="165" cy="268" rx="8" ry="13" transform="rotate(12 165 268)"/>
+            <circle class="zhit" cx="95" cy="268" r="17"/>
+            <circle class="zhit" cx="165" cy="268" r="17"/>
+            <text x="72" y="272" text-anchor="end">Riñones</text>
+          </g>
+          <g class="bp-zone" data-body="vejiga" tabindex="0" role="button" aria-label="Vejiga">
+            <circle class="zfill" cx="130" cy="292" r="10"/>
+            <circle class="zhit" cx="130" cy="292" r="18"/>
+            <text x="188" y="296">Vejiga</text>
+          </g>
+          <g class="bp-zone" data-body="piel" tabindex="0" role="button" aria-label="Piel">
+            <circle class="zfill" cx="193" cy="182" r="8"/>
+            <circle cx="193" cy="182" r="13" fill="none" style="stroke:var(--teal)" stroke-width="1.6" stroke-dasharray="4 3" opacity=".6"/>
+            <circle class="zhit" cx="193" cy="182" r="19"/>
+            <text x="216" y="186">Piel</text>
+          </g>
+          <g class="bp-zone" data-body="musculos" tabindex="0" role="button" aria-label="Músculos y piernas">
+            <path class="zstroke" d="M106 316 L100 496"/>
+            <path class="zstroke" d="M154 316 L160 496"/>
+            <text x="130" y="540" text-anchor="middle">Músculos y piernas</text>
+          </g>
+        </svg>
+      </div>
       <div>
-        <button class="btn ghost bodypart" data-body="cerebro">🧠 Cerebro y decisiones</button>
-        <button class="btn ghost bodypart" data-body="higado">🫘 Hígado</button>
-        <button class="btn ghost bodypart" data-body="corazon">❤️ Corazón</button>
-        <button class="btn ghost bodypart" data-body="estomago">🤢 Estómago</button>
-        <button class="btn ghost bodypart" data-body="sueno">😴 Sueño</button>
-        <button class="btn ghost bodypart" data-body="animo">🎭 Ánimo</button>
-        <div class="resultbox amarillo" id="bodyOut"><b>Elige una parte.</b><p style="margin:4px 0 0">Aquí aparece la explicación corta.</p></div>
-        <div id="bodyCardPreview" style="margin-top:14px"></div>
+        <div class="bodypanel" id="bodyOut"></div>
+        <div class="resultbox amarillo" id="tourBox" hidden style="margin-top:14px">
+          <p class="mini" style="margin:0" id="tourStepLbl"></p>
+          <div class="tourdots" id="tourDots" aria-hidden="true"></div>
+          <h3 style="font-size:20px;margin:6px 0 4px" id="tourTitle"></h3>
+          <p style="margin:0" id="tourText"></p>
+          <div class="btnrow">
+            <button class="btn amber" id="tourNext" type="button">Siguiente paso ›</button>
+            <button class="btn ghost" id="tourExit" type="button">Salir del recorrido</button>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="tourBtn" type="button">🧭 Recorrido del alcohol</button>
+        </div>
+        <div class="partchips" id="partChips" aria-label="Lista de partes del cuerpo"></div>
+        <div id="bodyCardPreview" style="margin-top:16px"></div>
         <div class="btnrow"><button class="btn amber" id="dlBody">⬇ Descargar como imagen</button><button class="btn wa" id="shBodyImg">↗ Compartir</button></div>
-        <p class="mini">La parte que elijas se convierte en su propia tarjeta para descargar y compartir.</p>
+        <p class="mini">La parte que elijas se convierte en su propia tarjeta para descargar y compartir, con su dato curioso incluido.</p>
       </div>
     </div>
-    <p class="mini">Contenido general de salud con base en OMS y NIAAA; no sustituye orientación médica.</p>
+    <p class="mini" style="margin-top:14px">Contenido general de salud con base en OMS y NIAAA; no sustituye orientación médica.</p>
   </div>
 </section>
 
@@ -913,14 +1028,129 @@ renderReto();
 
 /* ---------- CUERPO ---------- */
 var BODY={
- cerebro:['🧠 Cerebro y decisiones','El alcohol frena la parte del cerebro que evalúa riesgos: por eso “se te hace fácil” manejar, pelear o mandar ese mensaje. También afecta memoria: los “no me acuerdo” son lagunas reales, no chiste.'],
- higado:['🫘 Hígado','Tu hígado procesa aprox. una copa estándar por hora y no hay truco para acelerar eso. Con consumo frecuente se acumula grasa e inflamación aunque te sientas “que aguantas bien”.'],
- corazon:['❤️ Corazón','Sube la presión y puede desordenar el ritmo del corazón, incluso en jóvenes y solo por una noche pesada. A la larga, el riesgo de problemas cardíacos crece con la cantidad.'],
- estomago:['🤢 Estómago','Irrita el estómago y el esófago: náusea, vómito y gastritis son su firma. Comer antes ayuda a que se absorba más lento, pero no lo vuelve inofensivo.'],
- sueno:['😴 Sueño','Te “apaga” rápido pero rompe tu sueño profundo: te mueves, despiertas y amanece como si no hubieras dormido. Por eso la cruda también es cansancio.'],
- animo:['🎭 Ánimo','Al momento puede subir el ánimo, pero al bajar el efecto llega el bajón: ansiedad y tristeza, la famosa “cruda moral”. Si ya andas mal, el alcohol suele empeorarlo, no curarlo.']
+ cerebro:{chip:'🧠 Cerebro',name:'🧠 Cerebro y decisiones',
+  durante:'Frena la parte del cerebro que evalúa riesgos: por eso “se te hace fácil” manejar, pelear o mandar ese mensaje. También afecta la memoria: los “no me acuerdo” son lagunas reales, no chiste.',
+  cruda:'Dormiste mal y amanece con la mente lenta: cuesta concentrarte, estudiar y acordarte de lo de ayer. El bajón de ánimo también nace aquí.',
+  dato:'¿Sabías que el alcohol llega al cerebro en pocos minutos? Por eso los efectos se sienten tan rápido después del primer trago.',
+  tip:'Fija tu límite antes de salir, no ya tomado: tu cerebro sobrio decide mejor que tu cerebro en la peda.'},
+ ojos:{chip:'👀 Ojos y visión',name:'👀 Ojos y visión',
+  durante:'La visión se vuelve borrosa y cuesta enfocar y calcular distancias. Por eso manejar (o hasta cruzar la calle) se vuelve tan peligroso.',
+  cruda:'Ojos secos, sensibles a la luz y con dolor detrás: es parte de la deshidratación y del sueño roto de la noche.',
+  dato:'¿Sabías que el alcohol afecta los músculos que mueven tus ojos? Por eso a veces se llega a ver doble.',
+  tip:'Si ya ves borroso, no es momento de manejar ni de “uno más”: es momento de pedir ayuda y agua.'},
+ boca:{chip:'👄 Boca y garganta',name:'👄 Boca y garganta',
+  durante:'Reseca la boca y la garganta, irrita las encías y deja el aliento cargado: el alcohol deshidrata desde el primer trago.',
+  cruda:'Boca pastosa, sed intensa y a veces dolor de garganta, entre el reflujo, el vómito y haber respirado por la boca.',
+  dato:'¿Sabías que el alcohol baja la producción de saliva? Y la saliva es la defensa natural de tus dientes contra las caries.',
+  tip:'Intercala agua entre tragos: tu boca, tu garganta y tu cabeza de mañana lo agradecen.'},
+ estomago:{chip:'🤢 Estómago',name:'🤢 Estómago',
+  durante:'Irrita el estómago y el esófago: náusea, vómito y gastritis son su firma. Con el estómago vacío, el alcohol se absorbe mucho más rápido.',
+  cruda:'Acidez, náusea y hambre rara (o cero hambre): el estómago sigue irritado varias horas después de la fiesta.',
+  dato:'¿Sabías que una parte del alcohol pasa a la sangre directo desde el estómago, sin esperar a llegar al intestino?',
+  tip:'Come antes y durante la fiesta: no vuelve inofensivo al alcohol, pero frena la subida.'},
+ higado:{chip:'🫘 Hígado',name:'🫘 Hígado',
+  durante:'Trabaja a marchas forzadas para procesar el alcohol y deja en pausa otras tareas, como regular el azúcar de tu sangre.',
+  cruda:'Sigue ocupado eliminando lo de anoche: de ahí parte del cansancio, el malestar general y el bajón de energía.',
+  dato:'¿Sabías que el hígado procesa aproximadamente una copa estándar por hora? Ni el café, ni el baño frío, ni el gym aceleran eso.',
+  tip:'Dale días de descanso entre fiestas: el hígado también necesita recuperarse, aunque no “se sienta”.'},
+ pancreas:{chip:'🩺 Páncreas',name:'🩺 Páncreas',
+  durante:'El alcohol lo irrita y desordena cómo maneja el azúcar y las grasas de todo lo que comes en la fiesta.',
+  cruda:'Puede seguir inflamado en silencio; un dolor fuerte en la parte alta del abdomen después de tomar nunca es normal.',
+  dato:'¿Sabías que el consumo fuerte y repetido puede inflamar el páncreas de forma grave (pancreatitis), incluso en personas jóvenes?',
+  tip:'Dolor abdominal fuerte tras tomar = busca atención médica, no lo “cures” con otra chela.'},
+ corazon:{chip:'❤️ Corazón',name:'❤️ Corazón',
+  durante:'Sube la presión y puede desordenar el ritmo del corazón, incluso en jóvenes y solo por una noche pesada.',
+  cruda:'Palpitaciones y sensación de corazón acelerado: entre la deshidratación y el rebote del cuerpo, el corazón lo resiente.',
+  dato:'¿Sabías que existe el llamado “corazón de fiesta”? Una noche pesada puede desordenar el ritmo cardíaco en personas jóvenes y sanas.',
+  tip:'Si sientes palpitaciones, opresión o dolor en el pecho, no lo ignores ni lo aguantes: pide ayuda.'},
+ rinones:{chip:'💧 Riñones',name:'💧 Riñones',
+  durante:'El alcohol hace que orines más: bloquea la hormona que conserva el agua, así que pierdes más líquido del que tomas.',
+  cruda:'Deshidratación en serio: sed, dolor de cabeza y orina muy oscura son la firma de unos riñones que trabajaron de más.',
+  dato:'¿Sabías que gran parte de la cruda es deshidratación? Por eso el agua ayuda tanto, aunque no lo “cure” todo.',
+  tip:'Un vaso de agua por cada trago y otro grande antes de dormir: es el truco más simple y sí funciona.'},
+ vejiga:{chip:'🚽 Vejiga',name:'🚽 Vejiga',
+  durante:'Se llena más rápido y a cada rato: no es que “rompas el sello”, es que tus riñones están produciendo más orina.',
+  cruda:'Sigue sensible, y si en la fiesta aguantaste mucho las ganas, puede quedar irritada por horas.',
+  dato:'¿Sabías que con alcohol puedes perder más líquido en orina del que traía el trago? Por eso te deshidratas “tomando líquidos”.',
+  tip:'Ve al baño cuando tengas ganas: aguantarte no te hace ver más aguantador, solo te hace daño.'},
+ piel:{chip:'✋ Piel',name:'✋ Piel',
+  durante:'Los vasos de la piel se dilatan: te pones rojo y sientes calorcito, aunque en realidad estás perdiendo temperatura.',
+  cruda:'Piel reseca y cara hinchada: la deshidratación y el sueño roto se notan en el espejo al día siguiente.',
+  dato:'¿Sabías que ese “calorcito” de la peda es engañoso? El alcohol te hace perder calor corporal, no ganarlo.',
+  tip:'Abrígate al salir aunque “no sientas frío”: ese frío que no sientes es el alcohol hablando.'},
+ musculos:{chip:'💪 Músculos y piernas',name:'💪 Músculos y piernas',
+  durante:'Afecta la coordinación y el equilibrio: tropiezos, golpes, caídas y “no sé cómo me hice este moretón”.',
+  cruda:'Cuerpo cortado y debilidad: dormiste mal, estás deshidratado y la recuperación de tus músculos se frena.',
+  dato:'¿Sabías que el alcohol frena la reparación del músculo? La peda de hoy le pega directo al gym de mañana.',
+  tip:'Al día siguiente: agua, comida y movimiento suave. Nada de “sudar la cruda” a lo bestia.'},
+ sueno:{chip:'😴 Sueño y sistema nervioso',name:'😴 Sueño y sistema nervioso',
+  durante:'Te “apaga” rápido, pero rompe el sueño profundo: te mueves, despiertas a media noche y no descansas de verdad.',
+  cruda:'Despiertas cansado aunque hayas “dormido” muchas horas: gran parte de la cruda es, en realidad, sueño roto.',
+  dato:'¿Sabías que con alcohol pasas menos tiempo en la fase del sueño que más restaura? Por eso 8 horas no se sienten como 8 horas.',
+  tip:'Deja pasar un rato entre tu último trago y dormir, e hidrátate antes de acostarte.'}
 };
-$$('.bodypart').forEach(function(b){b.addEventListener('click',function(){bodySel=b.getAttribute('data-body');var v=BODY[bodySel];$('#bodyOut').innerHTML='<b>'+v[0]+'</b><p style="margin:4px 0 0">'+v[1]+'</p>';if(window.__updBody)window.__updBody()})});
+var PART_ORDER=['cerebro','ojos','boca','estomago','higado','pancreas','corazon','rinones','vejiga','piel','musculos','sueno'];
+var bodySel='cerebro', bodyMode='durante', tourStep=-1;
+function setZoneActive(id){$$('.bp-zone').forEach(function(z){z.classList.toggle('active',z.getAttribute('data-body')===id)})}
+function renderBodyPanel(){
+  var v=BODY[bodySel];if(!v)return;
+  var out=$('#bodyOut');out.classList.toggle('cruda',bodyMode==='cruda');
+  out.innerHTML='<p class="mini" style="margin:0">'+(bodyMode==='durante'?'🌙 DURANTE LA PEDA':'🤕 EN LA CRUDA · AL DÍA SIGUIENTE')+'</p><h3>'+v.name+'</h3><p>'+v[bodyMode]+'</p><div class="datobox"><b>💡 Dato curioso</b><p style="margin:4px 0 0">'+v.dato+'</p></div><p style="margin:12px 0 0"><b>Cuídate:</b> '+v.tip+'</p>';
+}
+function endTour(){tourStep=-1;var tb=$('#tourBox');if(tb)tb.hidden=true;setZoneActive(bodySel)}
+function selectBody(id){
+  if(!BODY[id])return;
+  if(tourStep>=0)endTour();
+  bodySel=id;setZoneActive(id);renderBodyPanel();
+  $$('#partChips .partchip').forEach(function(c){c.classList.toggle('sel',c.getAttribute('data-part')===id)});
+  if(window.__updBody)window.__updBody();
+}
+(function(){
+  var chips=$('#partChips');
+  PART_ORDER.forEach(function(id){
+    var b=document.createElement('button');b.type='button';b.className='partchip'+(id===bodySel?' sel':'');b.setAttribute('data-part',id);b.textContent=BODY[id].chip;
+    b.addEventListener('click',function(){selectBody(id)});
+    chips.appendChild(b);
+  });
+  $$('.bp-zone').forEach(function(z){
+    var id=z.getAttribute('data-body');if(!BODY[id])return;
+    z.addEventListener('click',function(){selectBody(id)});
+    z.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectBody(id)}});
+  });
+  function setMode(m){
+    bodyMode=m;
+    $('#modeDurante').classList.toggle('sel',m==='durante');
+    $('#modeCruda').classList.toggle('sel',m==='cruda');
+    renderBodyPanel();
+  }
+  $('#modeDurante').addEventListener('click',function(){setMode('durante')});
+  $('#modeCruda').addEventListener('click',function(){setMode('cruda')});
+  renderBodyPanel();
+})();
+/* Recorrido del alcohol: boca → estómago → sangre → hígado → cerebro */
+var TOUR=[
+ {id:'boca',t:'Boca y garganta',x:'Todo empieza aquí: tragas y una mínima parte del alcohol se absorbe en la boca y la garganta. Casi todo sigue su camino hacia abajo.'},
+ {id:'estomago',t:'Estómago',x:'En el estómago (y luego en el intestino) el alcohol pasa a la sangre. Con el estómago vacío pasa mucho más rápido: por eso “pega” más fuerte sin comer.'},
+ {id:'sangre',t:'Sangre',x:'Ya en la sangre, el alcohol se reparte por TODO el cuerpo en minutos. Por eso afecta órganos que nunca tocaron el trago.'},
+ {id:'higado',t:'Hígado',x:'El hígado hace casi todo el trabajo de eliminarlo, a su ritmo: aproximadamente una copa estándar por hora. Mientras tanto, el alcohol sigue circulando.'},
+ {id:'cerebro',t:'Cerebro',x:'Al llegar al cerebro bajan las inhibiciones y el juicio: ahí empieza la peda… y también los riesgos. El recorrido completo toma minutos; deshacerlo toma horas.'}
+];
+function renderTour(){
+  var s=TOUR[tourStep];
+  setZoneActive(s.id);
+  $('#tourStepLbl').textContent='RECORRIDO DEL ALCOHOL · PASO '+(tourStep+1)+' DE '+TOUR.length;
+  $('#tourTitle').textContent=(tourStep+1)+'. '+s.t;
+  $('#tourText').textContent=s.x;
+  $('#tourNext').textContent= tourStep>=TOUR.length-1 ? 'Terminar recorrido ✓' : 'Siguiente paso ›';
+  var dots=$('#tourDots');dots.innerHTML='';
+  TOUR.forEach(function(_,i){var d=document.createElement('i');if(i<=tourStep)d.className='on';dots.appendChild(d)});
+}
+$('#tourBtn').addEventListener('click',function(){tourStep=0;$('#tourBox').hidden=false;renderTour();$('#tourBox').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('#tourNext').addEventListener('click',function(){
+  if(tourStep>=TOUR.length-1){endTour();toast('Recorrido completo: así viaja el alcohol por tu cuerpo 🧭');return}
+  tourStep++;renderTour();
+});
+$('#tourExit').addEventListener('click',function(){endTour()});
 
 /* ---------- HISTORIAS: juego ---------- */
 var GAME=[
@@ -1275,18 +1505,21 @@ $('#dlReto').addEventListener('click',function(){vbDownload(retoCanvas,'mi-reto-
 $('#shRetoImg').addEventListener('click',function(){var n=Object.keys(reto.days).length;vbShare(retoCanvas,'mi-reto-vuelve-bien.png','Llevo '+n+' día'+(n===1?'':'s')+' sin alcohol en mi reto de Vuelve Bien 🔥 Dormir bien y cero cruda. ¿Te sumas? '+VB_URL)});
 
 /* Mapa corporal */
-var bodySel=null,bodyCanvas=null;
+var bodyCanvas=null;
 function buildBodyCard(){
-  if(!bodySel)return null;
+  if(!bodySel||!BODY[bodySel])return null;
   var v=BODY[bodySel];
-  return vbCard({chip:'MAPA CORPORAL · TOCA Y DESCUBRE',title:v[0],blocks:[
-    {type:'text',text:v[1]},
-    {type:'text',text:'Lo que el alcohol hace en tu cuerpo, en 2 líneas y sin clase de anatomía.',color:'#CFE8E2'}
+  return vbCard({chip:'MAPA CORPORAL · TOCA Y DESCUBRE',title:v.name,blocks:[
+    {type:'stat',label:'Durante la peda',value:v.durante},
+    {type:'stat',label:'En la cruda',value:v.cruda},
+    {type:'big',text:v.dato},
+    {type:'text',text:'Cuídate: '+v.tip,color:'#CFE8E2'}
   ]});
 }
-window.__updBody=function(){bodyCanvas=buildBodyCard();if(bodyCanvas)vbShowPreview($('#bodyCardPreview'),bodyCanvas,'Tarjeta del mapa corporal de Vuelve Bien: '+BODY[bodySel][0])};
+window.__updBody=function(){bodyCanvas=buildBodyCard();if(bodyCanvas)vbShowPreview($('#bodyCardPreview'),bodyCanvas,'Tarjeta del mapa corporal de Vuelve Bien: '+BODY[bodySel].name+', qué le pasa en la peda y en la cruda, y su dato curioso')};
 $('#dlBody').addEventListener('click',function(){vbDownload(bodyCanvas,'mapa-corporal-vuelve-bien.png')});
-$('#shBodyImg').addEventListener('click',function(){if(!bodySel){toast('Primero toca una parte del cuerpo');return}vbShare(bodyCanvas,'mapa-corporal-vuelve-bien.png','En el mapa corporal de Vuelve Bien vi qué hace el alcohol en: '+BODY[bodySel][0]+'. Toca y descubre el resto 👇 '+VB_URL)});
+$('#shBodyImg').addEventListener('click',function(){if(!bodySel||!BODY[bodySel]){toast('Primero toca una parte del cuerpo');return}vbShare(bodyCanvas,'mapa-corporal-vuelve-bien.png','En el mapa corporal de Vuelve Bien vi qué hace el alcohol en: '+BODY[bodySel].name+'. '+BODY[bodySel].dato+' Toca y descubre las 12 partes 👇 '+VB_URL)});
+selectBody(bodySel);
 
 /* Historias: juego mejor / peor */
 var gameCanvas=null;
