@@ -243,7 +243,7 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
   </div>
   <div class="card">
     <h2>Tu tarjeta de la noche — para descargar y compartir</h2>
-    <p>Completa estos datos y marca todos los puntos de tu nivel: abajo aparece tu tarjeta con <b>tu plan real</b>, lista para descargar como imagen y compartirla por WhatsApp o en tus historias.</p>
+    <p>Llena lo que puedas y marca los puntos que alcances: abajo aparece tu tarjeta con <b>lo que lleves de tu plan</b>, lista para descargar como imagen y compartirla por WhatsApp o en tus historias, aunque todavía te falte algo.</p>
     <label class="flabel" for="pcReturn">¿Cómo regresas?</label>
     <select id="pcReturn">
       <option value="">Elige una opción…</option>
@@ -840,30 +840,26 @@ renderTipo();
 var pc=read('planCard',{retorno:'',persona:'',limite:'',dinero:'',hora:''});
 var planCanvas=null;
 function pcSave(){pc.retorno=$('#pcReturn').value;pc.persona=$('#pcPerson').value;pc.limite=$('#pcLimit').value;pc.dinero=$('#pcMoney').value;pc.hora=$('#pcTime').value;store('planCard',pc)}
-function cardMissing(){
-  var miss=[],undone=0;
-  PLAN.forEach(function(it,i){if(it.lvl<=planLevel&&!planDone[i])undone++});
-  if(undone)miss.push('marcar los '+undone+' punto(s) que te faltan de tu plan de nivel '+planLevel);
-  if(!$('#pcReturn').value)miss.push('elegir cómo regresas');
-  if(!$('#pcPerson').value.trim())miss.push('escribir quién es tu persona de confianza');
-  if($('#pcLimit').value==='')miss.push('poner tu límite de tragos');
-  if($('#pcMoney').value==='')miss.push('poner tu presupuesto de la noche');
-  if(!$('#pcTime').value.trim())miss.push('poner la hora en que te vas');
-  return miss;
+function planUndone(){var n=0;PLAN.forEach(function(it,i){if(it.lvl<=planLevel&&!planDone[i])n++});return n}
+function planVal(v){return (v===undefined||v===null||String(v).trim()==='')?'por definir':v}
+function planAviso(){
+  var n=planUndone();
+  if(n>0)return 'Te falta'+(n===1?'':'n')+' '+n+' punto'+(n===1?'':'s')+' de tu nivel '+planLevel+', pero ya puedes descargar y compartir tu plan';
+  return '';
 }
 function wrapLines(x,text,maxW){var words=String(text).split(' '),lines=[],cur='';for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i]}else{cur=t}}if(cur)lines.push(cur);return lines}
 function rr(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
 function planFecha(){var dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];var d=new Date();return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]+' de '+d.getFullYear()}
 function drawPlanCard(){
   var W=1080,PAD=70,CW=W-PAD*2;
-  var details=[['Regreso',pc.retorno],['Persona de confianza',pc.persona],['Mi límite',pc.limite+' tragos'],['Presupuesto',fmt(+pc.dinero||0)],['Me voy a las',pc.hora]];
+  var details=[['Regreso',planVal(pc.retorno)],['Persona de confianza',planVal(pc.persona)],['Mi límite',(pc.limite===''||pc.limite===undefined||pc.limite===null)?'por definir':pc.limite+' tragos'],['Presupuesto',(pc.dinero===''||pc.dinero===undefined||pc.dinero===null)?'por definir':fmt(+pc.dinero||0)],['Me voy a las',planVal(pc.hora)]];
   var meas=document.createElement('canvas').getContext('2d');
   meas.font='400 33px Inter, Arial, sans-serif';
-  var itemLines=[];PLAN.forEach(function(it,i){if(it.lvl<=planLevel&&planDone[i])itemLines.push(wrapLines(meas,it.txt,CW-76))});
+  var itemLines=[];PLAN.forEach(function(it,i){if(it.lvl<=planLevel){var dn=!!planDone[i];itemLines.push({done:dn,lines:wrapLines(meas,dn?it.txt:it.txt+' — pendiente',CW-76)})}});
   meas.font='400 32px Inter, Arial, sans-serif';
   var detLines=details.map(function(d){meas.font='800 32px Inter, Arial, sans-serif';var lw=meas.measureText(d[0]+': ').width;meas.font='400 32px Inter, Arial, sans-serif';return wrapLines(meas,d[1],CW-lw)});
   var hasLog=(log.drinks>0||log.water>0||($('#leaveTime').value||'').trim()!=='');
-  var itemsH=0;itemLines.forEach(function(ls){itemsH+=ls.length*44+20});
+  var itemsH=0;itemLines.forEach(function(e){itemsH+=e.lines.length*44+20});
   var detH=0;detLines.forEach(function(ls){detH+=ls.length*46+8});
   var H=452+detH+76+itemsH+(hasLog?118:0)+150;if(H<1350)H=1350;
   var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
@@ -878,7 +874,7 @@ function drawPlanCard(){
   x.fillStyle='#FFF8EC';x.font='900 94px Archivo, Arial, sans-serif';x.fillText('VUELVE BIEN',W/2,214);
   x.fillStyle='#CFE8E2';x.font='italic 400 32px Inter, Arial, sans-serif';x.fillText('“La noche no termina cuando la fiesta termina”',W/2,270);
   x.fillStyle='#F5A623';x.font='600 30px Inter, Arial, sans-serif';x.fillText(planFecha(),W/2,324);
-  var chip='NIVEL '+planLevel+' · PLAN COMPLETO';x.font='800 29px Archivo, Arial, sans-serif';var chw=x.measureText(chip).width+56;
+  var chip=planUndone()===0?'NIVEL '+planLevel+' · PLAN COMPLETO':'NIVEL '+planLevel+' · MI PLAN DE HOY';x.font='800 29px Archivo, Arial, sans-serif';var chw=x.measureText(chip).width+56;
   x.fillStyle='#0E7C6B';rr(x,(W-chw)/2,352,chw,56,28);x.fill();
   x.fillStyle='#FFFFFF';x.fillText(chip,W/2,390);
   var y=452;x.textAlign='left';
@@ -893,11 +889,15 @@ function drawPlanCard(){
   });
   y+=22;
   x.fillStyle='#F5A623';x.font='800 33px Archivo, Arial, sans-serif';x.fillText('ASÍ ME CUIDO ESTA NOCHE',PAD,y);y+=30;
-  itemLines.forEach(function(lines){
-    var topY=y;
-    x.fillStyle='#0E7C6B';x.beginPath();x.arc(PAD+17,topY+8,17,0,7);x.fill();
-    x.fillStyle='#FFFFFF';x.font='900 24px Inter, Arial, sans-serif';x.textAlign='center';x.fillText('✓',PAD+17,topY+17);x.textAlign='left';
-    x.fillStyle='#FFF8EC';x.font='400 33px Inter, Arial, sans-serif';
+  itemLines.forEach(function(e){
+    var lines=e.lines,topY=y;
+    if(e.done){
+      x.fillStyle='#0E7C6B';x.beginPath();x.arc(PAD+17,topY+8,17,0,7);x.fill();
+      x.fillStyle='#FFFFFF';x.font='900 24px Inter, Arial, sans-serif';x.textAlign='center';x.fillText('✓',PAD+17,topY+17);x.textAlign='left';
+    }else{
+      x.strokeStyle='#F7D774';x.lineWidth=3;x.beginPath();x.arc(PAD+17,topY+8,15,0,7);x.stroke();
+    }
+    x.fillStyle=e.done?'#FFF8EC':'rgba(255,248,236,.75)';x.font='400 33px Inter, Arial, sans-serif';
     lines.forEach(function(ln){y+=44;x.fillText(ln,PAD+52,y-14)});
     y+=20;
   });
@@ -914,45 +914,33 @@ function drawPlanCard(){
   return c;
 }
 function planShareText(){
+  var aviso=planAviso();
   var t='🌙 Mi plan de la noche — Vuelve Bien (nivel '+planLevel+')\n'+
-  '🚕 Regreso: '+pc.retorno+'\n'+
-  '👤 Persona de confianza: '+pc.persona+'\n'+
-  '🍹 Mi límite: '+pc.limite+' tragos · 💵 Presupuesto: '+fmt(+pc.dinero||0)+' · 🕐 Me voy a las '+pc.hora+'\n'+
-  '✅ Plan completo: regreso acordado, ubicación compartida, agua entre tragos y aviso al llegar.\n'+
+  '🚕 Regreso: '+planVal(pc.retorno)+'\n'+
+  '👤 Persona de confianza: '+planVal(pc.persona)+'\n'+
+  '🍹 Mi límite: '+((pc.limite===''||pc.limite===undefined||pc.limite===null)?'por definir':pc.limite+' tragos')+' · 💵 Presupuesto: '+((pc.dinero===''||pc.dinero===undefined||pc.dinero===null)?'por definir':fmt(+pc.dinero||0))+' · 🕐 Me voy a las '+planVal(pc.hora)+'\n'+
+  (aviso?('⏳ '+aviso+'.\n'):('✅ Plan completo: regreso acordado, ubicación compartida, agua entre tragos y aviso al llegar.\n'))+
   'Arma el tuyo 👉 https://enriquemarco077-svg.github.io/vuelve-bien/';
   return t;
 }
 function updateCardPreview(){
   pcSave();
-  var miss=cardMissing(),box=$('#cardPreview');if(!box)return;
-  if(miss.length){
-    planCanvas=null;
-    box.innerHTML='<div class="plancard-wrap"><p style="margin:4px 0 0;color:#FFF8EC"><b>🌙 Tu tarjeta aparece aquí en cuanto completes tu plan.</b></p><ul class="missinglist">'+miss.map(function(m){return '<li>Te falta: '+m+'</li>'}).join('')+'</ul></div>';
-    $('#cardMsg').textContent='';
-  }else{
-    planCanvas=drawPlanCard();
-    box.innerHTML='';var wrap=document.createElement('div');wrap.className='plancard-wrap';
-    var img=document.createElement('img');img.src=planCanvas.toDataURL('image/png');img.alt='Vista previa de tu tarjeta Mi plan de la noche de Vuelve Bien, con tu nivel, tu regreso, tu persona de confianza, tu límite, tu presupuesto y tus puntos del plan marcados';
-    wrap.appendChild(img);box.appendChild(wrap);
-    $('#cardMsg').textContent='¡Tarjeta lista! Es tu plan real, con tu nivel y tus datos. Descárgala o compártela con tu grupo.';
-  }
+  var box=$('#cardPreview');if(!box)return;
+  var aviso=planAviso();
+  planCanvas=drawPlanCard();
+  box.innerHTML='';var wrap=document.createElement('div');wrap.className='plancard-wrap';
+  if(aviso){var note=document.createElement('p');note.style.cssText='margin:0 0 12px;color:#F7D774;font-weight:600';note.textContent='🌙 '+aviso+'.';wrap.appendChild(note)}
+  var img=document.createElement('img');img.src=planCanvas.toDataURL('image/png');img.alt='Vista previa de tu tarjeta Mi plan de la noche de Vuelve Bien, con tu nivel, tu regreso, tu persona de confianza, tu límite, tu presupuesto y tus puntos del plan: los marcados con palomita y los pendientes con círculo vacío';
+  wrap.appendChild(img);box.appendChild(wrap);
+  $('#cardMsg').textContent=aviso?(aviso+'. Descárgala o compártela con tu grupo.'):'¡Tarjeta lista! Es tu plan real, con tu nivel y tus datos. Descárgala o compártela con tu grupo.';
 }
 window.__updCard=updateCardPreview;
-function warnMissing(){
-  var miss=cardMissing();
-  $('#cardMsg').textContent='Todavía no se puede generar tu tarjeta. Te falta: '+miss.join('; ')+'.';
-  toast('Te falta: '+miss[0]);
-  $('#cardPreview').scrollIntoView({block:'center',behavior:'smooth'});
-  return miss.length>0;
-}
 $('#dlCard').addEventListener('click',function(){
-  if(warnMissing())return;
   if(!planCanvas)planCanvas=drawPlanCard();
   var a=document.createElement('a');a.download='mi-plan-de-la-noche-vuelve-bien.png';a.href=planCanvas.toDataURL('image/png');a.click();
   toast('Imagen descargada. Súbela a tus historias 📸');
 });
 $('#shareCard').addEventListener('click',function(){
-  if(warnMissing())return;
   if(!planCanvas)planCanvas=drawPlanCard();
   var text=planShareText(),done=false;
   function fallback(){if(done)return;done=true;shareWA(text);toast('Te abrí WhatsApp con tu plan en texto. La imagen la descargas con el otro botón para subirla a Instagram.')}
