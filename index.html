@@ -210,6 +210,7 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
     <button class="tab" data-go="mitos">Mitos</button>
     <button class="tab" data-go="reto">Reto</button>
     <button class="tab" data-go="historial">Mi historial</button>
+    <button class="tab" data-go="insignia">Mi insignia</button>
     <button class="tab" data-go="cuerpo">Tu cuerpo</button>
     <button class="tab" data-go="historias">Historias</button>
     <button class="tab" data-go="tipo">¿Qué bebedor eres?</button>
@@ -605,6 +606,21 @@ a[target="_blank"]:not(.btn)::after{content:" ↗";font-weight:900}
   </div>
 </section>
 
+<!-- ============ MI INSIGNIA ============ -->
+<section class="page" id="p-insignia">
+  <p class="kicker">Tu reconocimiento · Para descargar y compartir</p>
+  <h1 style="font-size:34px;margin:6px 0"><span class="secicon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M32 6a17 17 0 1 0 10 24A19 19 0 0 1 32 6z" fill="#F5A623" fill-opacity=".35" stroke="#D98A06" stroke-width="2.6" stroke-linejoin="round"/><path d="M37 7l.9 3 3 .9-3 .9-.9 3-.9-3-3-.9 3-.9z" fill="#F5A623"/></svg></span>Mi insignia “Volví bien”</h1>
+  <p class="lede">Tu insignia de la noche, lista siempre: no necesitas haber cerrado tu noche para descargarla. Si ya la cerraste en «Mi plan de la noche», ahí aparece esta misma tarjeta con el resumen de tu noche.</p>
+  <div class="card">
+    <div id="badgePreview"></div>
+    <div class="btnrow">
+      <button class="btn amber" id="dlBadge">⬇ Descargar mi insignia</button>
+      <button class="btn wa" id="shBadge">↗ Compartir</button>
+    </div>
+    <p class="mini">Descárgala y súbela a tus historias o mándala a tu grupo: que se sepa que en este grupo sí se vuelve bien. La fecha de la tarjeta es la de hoy.</p>
+  </div>
+</section>
+
 <!-- ============ AYUDA ============ -->
 <section class="page" id="p-ayuda">
   <p class="kicker">Ayuda real, en un toque</p>
@@ -741,7 +757,7 @@ $('#closeNight').addEventListener('click',function(){
   var html='<div class="bars"><div class="bar"><i style="height:'+Math.max(8,pct)+'%"></i><span>Plan cumplido<br><b>'+pct+'%</b></span></div><div class="bar amber"><i style="height:'+Math.round(log.drinks/max*100)+'%"></i><span>Tragos<br><b>'+log.drinks+'</b></span></div><div class="bar"><i style="height:'+Math.round(log.water/max*100)+'%"></i><span>Vasos de agua<br><b>'+log.water+'</b></span></div></div>';
   if(pct>=80){html+='<p style="margin-top:14px"><span class="badge">🏅 Insignia: Volví bien</span></p><p>Lo lograste: planeaste, te cuidaste y llegaste. Compártelo y reta a tu grupo a hacer lo mismo.</p>'}
   else{html+='<p style="margin-top:14px">Te faltó poco: completa al menos el 80% de tu plan para ganar la insignia “Volví bien”. La próxima salida es otra oportunidad.</p>'}
-  html+='<div id="closeCardPreview" style="margin-top:16px"></div><div class="btnrow"><button class="btn amber" id="dlClose">⬇ Descargar mi tarjeta “Volví bien”</button><button class="btn wa" id="shCloseImg">↗ Compartir</button></div><p class="mini">Tu cierre también es tarjeta: tu gráfica y tu insignia, en una imagen lista para compartir.</p>';
+  html+='<div id="closeCardPreview" style="margin-top:16px"></div><div class="btnrow"><button class="btn amber" id="dlClose">⬇ Descargar mi insignia</button><button class="btn wa" id="shCloseImg">↗ Compartir</button></div><p class="mini">Esta es tu insignia «Volví bien» con el resumen de tu noche: la misma que vive en el apartado «Mi insignia», lista para descargar y compartir.</p>';
   $('#closeResult').innerHTML=html;
   if(window.__closeCard)window.__closeCard(pct);
   var dcB=document.getElementById('dlClose');if(dcB)dcB.addEventListener('click',function(){vbDownload(window.__closeCanvas,'volvi-bien-vuelve-bien.png')});
@@ -1095,6 +1111,16 @@ function vbDrawCard(x,H,measure,cfg){
     x.fillStyle='#F7D774';x.beginPath();x.arc(W-148,138,56,0,7);x.fill();
     x.fillStyle='#101F38';x.beginPath();x.arc(W-116,112,48,0,7);x.fill();
     x.fillStyle='#F5A623';x.fillRect(0,0,W,12);
+    if(cfg.deco==='casa'){
+      var hx=92,hy=104;
+      x.fillStyle='#FFF3DC';x.fillRect(hx,hy,88,62);
+      x.fillStyle='#E4572E';x.beginPath();x.moveTo(hx-13,hy+5);x.lineTo(hx+44,hy-36);x.lineTo(hx+101,hy+5);x.closePath();x.fill();
+      x.fillStyle='#F7D774';x.fillRect(hx+9,hy+13,19,19);x.fillRect(hx+60,hy+13,19,19);
+      x.fillStyle='#8A5B00';x.fillRect(hx+33,hy+28,22,38);
+      x.strokeStyle='rgba(247,215,116,.85)';x.lineWidth=5;x.setLineDash([13,11]);
+      x.beginPath();x.moveTo(hx+44,hy+66);x.quadraticCurveTo(hx+16,hy+112,hx+74,hy+148);x.stroke();x.setLineDash([]);
+      x.fillStyle='#F7D774';x.font='900 30px Archivo, Arial, sans-serif';x.textAlign='center';x.fillText('★',hx+150,hy-16);x.fillText('★',hx-38,hy+44);
+    }
   }
   x.textAlign='center';
   x.fillStyle='#FFF8EC';x.font='900 84px Archivo, Arial, sans-serif';x.fillText('VUELVE BIEN',W/2,196);
@@ -1284,7 +1310,26 @@ function buildTipoCard(){
   ]});
 }
 
-/* Cierre de la noche: tarjeta Volví bien */
+/* Insignia “Volví bien”: la misma tarjeta bonita en su apartado y al cerrar la noche */
+var badgeCanvas=null;
+function buildBadgeCard(extraBlocks){
+  var blocks=[
+    {type:'big',text:'Volviste bien. La noche no termina cuando la fiesta termina.',color:'#F7D774'},
+    {type:'text',text:'💧 Hidrátate · 🍽️ Come · 😴 Descansa',color:'#CFE8E2'}
+  ];
+  if(extraBlocks)blocks=blocks.concat(extraBlocks);
+  blocks.push({type:'stat',label:'Fecha',value:planFecha()});
+  return vbCard({chip:'INSIGNIA · VOLVÍ BIEN',chipColor:'#C07F00',title:'🌙 Volví bien',deco:'casa',blocks:blocks});
+}
+function renderBadge(){
+  badgeCanvas=buildBadgeCard(null);
+  vbShowPreview(document.getElementById('badgePreview'),badgeCanvas,'Mi insignia Volví bien de Vuelve Bien: tarjeta de noche con luna, estrellas y una casita, con la frase «Volviste bien. La noche no termina cuando la fiesta termina», el recordatorio Hidrátate, Come, Descansa y la fecha de hoy');
+}
+renderBadge();
+$('#dlBadge').addEventListener('click',function(){if(!badgeCanvas)renderBadge();vbDownload(badgeCanvas,'mi-insignia-volvi-bien.png')});
+$('#shBadge').addEventListener('click',function(){if(!badgeCanvas)renderBadge();vbShare(badgeCanvas,'mi-insignia-volvi-bien.png','Volví bien 🌙 Mi insignia de Vuelve Bien: «Volviste bien. La noche no termina cuando la fiesta termina». Hidrátate · Come · Descansa. El regreso también se planea 👉 '+VB_URL)});
+
+/* Cierre de la noche: la misma insignia, con el resumen de tu noche */
 window.__closeCanvas=null;
 window.__closeCard=function(pct){
   var lv=($('#leaveTime').value||'').trim();
@@ -1294,9 +1339,9 @@ window.__closeCard=function(pct){
     {type:'stat',label:'Vasos de agua',value:String(log.water)}
   ];
   if(lv)blocks.push({type:'stat',label:'Salí de la fiesta',value:lv});
-  blocks.push({type:'text',text:pct>=80?'Planeé, me cuidé y llegué: insignia “Volví bien” ganada. El regreso también se planea.':'Marqué que llegué bien. A la próxima completo el 80% de mi plan y me llevo la insignia.',color:'#CFE8E2'});
-  window.__closeCanvas=vbCard({chip:'CIERRE DE LA NOCHE',chipColor:pct>=80?'#C07F00':'#0E7C6B',title:pct>=80?'🏅 ¡Volví bien!':'Cerré mi noche',blocks:blocks});
-  vbShowPreview(document.getElementById('closeCardPreview'),window.__closeCanvas,'Tarjeta Volví bien: resumen del cierre de mi noche, plan cumplido al '+pct+'%');
+  blocks.push({type:'text',text:pct>=80?'Planeé, me cuidé y llegué: insignia “Volví bien” ganada. El regreso también se planea.':'Marqué que llegué bien. A la próxima completo el 80% de mi plan y mi insignia llega con todo y resumen.',color:'#CFE8E2'});
+  window.__closeCanvas=buildBadgeCard(blocks);
+  vbShowPreview(document.getElementById('closeCardPreview'),window.__closeCanvas,'Mi insignia Volví bien: resumen del cierre de mi noche, plan cumplido al '+pct+'%');
 };
 
 /* Cómic: descargar y compartir la imagen */
